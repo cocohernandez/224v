@@ -1,0 +1,43 @@
+{
+ "rules": [
+  {
+   "rule_type": "start_dose",
+   "source_quote": "Begin at a dose of 1 mg/day",
+   "section": "2.2",
+   "parameters": {
+    "value": 1,
+    "unit": "mg"
+   }
+  },
+  {
+   "rule_type": "titration_step",
+   "source_quote": "adjust in increments of no more than 1 mg/week",
+   "section": "2.2"
+  },
+  {
+   "rule_type": "taper_required",
+   "source_quote": "Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days",
+   "section": "2.5"
+  },
+  {
+   "rule_type": "contraindication",
+   "source_quote": "INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV",
+   "section": "4"
+  },
+  {
+   "rule_type": "other",
+   "source_quote": "Swallow tablets whole.",
+   "section": "2.1"
+  },
+  {
+   "rule_type": "dose_max",
+   "source_quote": "Doses above 5 mg/day have not been evaluated in children",
+   "section": "2.4"
+  },
+  {
+   "rule_type": "drug_interaction",
+   "source_quote": "Avoid grapefruit juice",
+   "section": "7"
+  }
+ ]
+}

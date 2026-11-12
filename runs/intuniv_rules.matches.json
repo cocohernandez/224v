@@ -1,0 +1,151 @@
+{
+  "gold": {
+    "GUAN-2.2-start": {
+      "status": "matched",
+      "extracted_id": "start_dose_1mg",
+      "sim": 0.608
+    },
+    "GUAN-2.2-titration": {
+      "status": "matched",
+      "extracted_id": "titration_step_1mg",
+      "sim": 0.733
+    },
+    "GUAN-2.2-target": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.2-table1": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.4-max-child": {
+      "status": "matched",
+      "extracted_id": "max_dose_children",
+      "sim": 0.796
+    },
+    "GUAN-2.4-max-adolescent": {
+      "status": "matched",
+      "extracted_id": "max_dose_adolescents",
+      "sim": 0.8
+    },
+    "GUAN-2.2-max-adjunctive": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.3-no-mg-for-mg": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.3-switch-retitrate": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.5-taper": {
+      "status": "matched",
+      "extracted_id": "taper_required_rebound",
+      "sim": 0.687
+    },
+    "GUAN-2.5-taper-monitor": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.5-counsel": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.6-missed": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.7-inhib-start": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.7-inhib-add": {
+      "status": "matched",
+      "extracted_id": "interaction_cyp3a4_inhibitor",
+      "sim": 0.653
+    },
+    "GUAN-2.7-inhib-stop": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.7-induc-start": {
+      "status": "matched",
+      "extracted_id": "interaction_cyp3a4_inducer",
+      "sim": 0.657
+    },
+    "GUAN-2.7-induc-add": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-2.7-induc-stop": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-5.1-monitor": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-5.1-antihypertensive": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-5.4-abrupt-followup": {
+      "status": "missed",
+      "extracted_id": null
+    },
+    "GUAN-4-hypersensitivity": {
+      "status": "matched",
+      "extracted_id": "contraindication_hypersensitivity",
+      "sim": 0.78
+    },
+    "GUAN-8.4-min-age": {
+      "status": "matched",
+      "extracted_id": "min_age_6",
+      "sim": 0.78
+    },
+    "GUAN-1-indication": {
+      "status": "missed",
+      "extracted_id": null
+    }
+  },
+  "extracted": {
+    "min_age_6": {
+      "status": "matched",
+      "gold_id": "GUAN-8.4-min-age"
+    },
+    "start_dose_1mg": {
+      "status": "matched",
+      "gold_id": "GUAN-2.2-start"
+    },
+    "titration_step_1mg": {
+      "status": "matched",
+      "gold_id": "GUAN-2.2-titration"
+    },
+    "max_dose_children": {
+      "status": "matched",
+      "gold_id": "GUAN-2.4-max-child"
+    },
+    "max_dose_adolescents": {
+      "status": "matched",
+      "gold_id": "GUAN-2.4-max-adolescent"
+    },
+    "taper_required_rebound": {
+      "status": "matched",
+      "gold_id": "GUAN-2.5-taper"
+    },
+    "contraindication_hypersensitivity": {
+      "status": "matched",
+      "gold_id": "GUAN-4-hypersensitivity"
+    },
+    "interaction_cyp3a4_inhibitor": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-inhib-add"
+    },
+    "interaction_cyp3a4_inducer": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-induc-start"
+    }
+  }
+}

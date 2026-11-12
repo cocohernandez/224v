@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document xmlns="urn:hl7-org:v3">
+ <setId root="b972af81-3a37-40be-9fe1-3ddf59852528"/><versionNumber value="44"/><effectiveTime value="20250623"/>
+ <title>INTUNIV (guanfacine) extended-release tablets</title>
+ <component><structuredBody>
+  <component><section><code code="48780-1"/><title>HIGHLIGHTS</title><text><paragraph>Highlights text SHOULD NOT APPEAR</paragraph></text></section></component>
+  <component><section><code code="34068-7"/><title>2 DOSAGE AND ADMINISTRATION</title>
+    <excerpt><highlight><text><list><item>Begin at a dose of 1 mg once daily (2.2). EXCERPT SHOULD NOT APPEAR</item></list></text></highlight></excerpt>
+    <component><section><code code="42229-5"/><title>2.2 Dose Selection</title><text>
+      <paragraph>Begin at a dose of 1 mg/day, and adjust in increments of no more than <content styleCode="bold">1 mg/week</content>.</paragraph>
+      <table><caption>Table 1</caption><thead><tr><th>Weight</th><th>Target dose range (0.05 to 0.12 mg/kg/day)</th></tr></thead>
+       <tbody><tr><td>25 to 33.9 kg</td><td>2 to 3 mg/day</td></tr><tr><td>34 to 41.4 kg</td><td>2 to 4 mg/day</td></tr></tbody></table>
+    </text></section></component>
+    <component><section><code code="42229-5"/><title>2.7 Dosage Adjustment with CYP3A4</title><text>
+      <table><tbody><tr><td/><td>Starting INTUNIV while currently on a CYP3A4 modulator</td><td>Continuing INTUNIV while stopping a CYP3A4 modulator</td></tr>
+      <tr><td>CYP3A4 Strong and moderate Inhibitors</td><td>Decrease INTUNIV dosage to half the recommended level.</td><td>Increase INTUNIV dosage to recommended level.</td></tr></tbody></table>
+    </text></section></component>
+  </section></component>
+  <component><section><code code="43684-0"/><title>8 USE IN SPECIFIC POPULATIONS</title>
+    <component><section><code code="34081-0"/><title>8.4 Pediatric Use</title><text><paragraph>Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.</paragraph></text></section></component>
+  </section></component>
+ </structuredBody></component>
+</document>

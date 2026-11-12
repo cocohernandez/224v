@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><title>v1_persec.json</title>
+<style>
+body{font:14px/1.45 -apple-system,system-ui,sans-serif;margin:24px;color:#1d1d1f;background:#fafafa}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#666;margin-bottom:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px} input,select{padding:6px 8px;border:1px solid #ccc;border-radius:6px;font:inherit}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px} .stat{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:6px 10px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #e5e5e5}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #eee} th{background:#f3f3f3;position:sticky;top:0}
+.q{font-style:italic;color:#333} .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:#eef}
+.code{background:#e7f6ec} .llm{background:#fff4dc} .clinician{background:#fde8e8}
+.ok{color:#1a7f37} .bad{color:#c62828;font-weight:600} .gold{font-size:12px;color:#555}
+details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wrap;font-size:12px;margin:4px 0 0}
+</style></head><body>
+<h1>v1_persec.json</h1><div class="sub">guanfacine ER (Intuniv) · label v44 · mode: per_section · types: other 17, required_monitoring 7, dose_conversion 6, dose_max 5, contraindication 3, drug_interaction 3, taper_required 2, start_dose 1, titration_step 1, min_age 1</div>
+<div class="stats"><span class="stat"><b>46</b> rules</span><span class="stat"><b>46</b> quotes verified</span><span class="stat">clinician: 19</span><span class="stat">code: 18</span><span class="stat">llm: 9</span><span class="stat">cost $0.0386 · 22 calls</span><span class="stat">22 look like a gold rule</span></div>
+<div class="bar"><input id="q" placeholder="Search text…" size="30">
+<select id="fs"><option value="">All sections</option><option>2.1</option><option>2.2</option><option>2.3</option><option>2.4</option><option>2.5</option><option>2.6</option><option>2.7</option><option>4</option><option>5.1</option><option>5.2</option><option>5.3</option><option>5.4</option><option>7</option><option>8.2</option><option>8.4</option><option>8.6</option><option>8.7</option></select>
+<select id="ft"><option value="">All types</option><option>contraindication</option><option>dose_conversion</option><option>dose_max</option><option>drug_interaction</option><option>min_age</option><option>other</option><option>required_monitoring</option><option>start_dose</option><option>taper_required</option><option>titration_step</option></select>
+<select id="fc"><option value="">All checkers</option><option>code</option><option>llm</option><option>clinician</option></select>
+<span id="n" class="stat"></span></div>
+<table><thead><tr><th>#</th><th>§</th><th>Type</th><th>What the rule says</th><th>Exact label quote</th><th>Checker</th><th>Closest gold rule</th></tr></thead>
+<tbody id="tb"><tr data-s="2.1" data-t="contraindication" data-c="llm"><td>1</td><td>2.1</td><td><span class="tag">contraindication</span></td><td>Do not administer guanfacine with high fat meals due to increased exposure.<br><small>no_high_fat_meals</small></td><td class="q">“Do not administer with high fat meals, due to increased exposure.”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="start_dose" data-c="code"><td>2</td><td>2.2</td><td><span class="tag">start_dose</span></td><td>Begin treatment at a dose of 1 mg/day.<br><small>start_dose_1mg</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;==&quot;,
+  &quot;value&quot;: 1.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ }
+}</pre></details></td><td class="q">“Begin at a dose of 1 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.2-start<br>sim 0.806</td></tr><tr data-s="2.2" data-t="titration_step" data-c="code"><td>3</td><td>2.2</td><td><span class="tag">titration_step</span></td><td>Adjust dose in increments of no more than 1 mg per week.<br><small>titration_increment</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;dose_increase&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 1.0,
+  &quot;unit&quot;: &quot;mg&quot;,
+  &quot;interval_days&quot;: 7.0
+ }
+}</pre></details></td><td class="q">“adjust in increments of no more than 1 mg/week.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.2-titration<br>sim 0.883</td></tr><tr data-s="2.2" data-t="dose_max" data-c="code"><td>4</td><td>2.2</td><td><span class="tag">dose_max</span></td><td>Doses above 4 mg/day have not been evaluated in children ages 6 to 12 years.<br><small>max_dose_children</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 4.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ },
+ &quot;population&quot;: {
+  &quot;age_min&quot;: 6.0,
+  &quot;age_max&quot;: 12.0
+ }
+}</pre></details></td><td class="q">“Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="dose_max" data-c="code"><td>5</td><td>2.2</td><td><span class="tag">dose_max</span></td><td>Doses above 7 mg/day have not been evaluated in adolescents ages 13 to 17 years.<br><small>max_dose_adolescents</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 7.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ },
+ &quot;population&quot;: {
+  &quot;age_min&quot;: 13.0,
+  &quot;age_max&quot;: 17.0
+ }
+}</pre></details></td><td class="q">“doses above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="dose_max" data-c="code"><td>6</td><td>2.2</td><td><span class="tag">dose_max</span></td><td>Doses above 4 mg/day have not been studied in adjunctive trials.<br><small>max_dose_adjunctive</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 4.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ },
+ &quot;population&quot;: {
+  &quot;other&quot;: &quot;adjunctive therapy&quot;
+ }
+}</pre></details></td><td class="q">“Doses above 4 mg/day have not been studied in adjunctive trials.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.2-max-adjunctive<br>sim 0.936</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>7</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing 25 to 33.9 kg, the target dose range is 2 to 3 mg/day.<br><small>target_dose_25_33kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 25.0,
+  &quot;weight_max_kg&quot;: 33.9
+ }
+}</pre></details></td><td class="q">“25 to 33.9 kg | 2 to 3 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>8</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing 34 to 41.4 kg, the target dose range is 2 to 4 mg/day.<br><small>target_dose_34_41kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 34.0,
+  &quot;weight_max_kg&quot;: 41.4
+ }
+}</pre></details></td><td class="q">“34 to 41.4 kg | 2 to 4 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>9</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing 41.5 to 49.4 kg, the target dose range is 3 to 5 mg/day.<br><small>target_dose_41_49kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 41.5,
+  &quot;weight_max_kg&quot;: 49.4
+ }
+}</pre></details></td><td class="q">“41.5 to 49.4 kg | 3 to 5 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>10</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing 49.5 to 58.4 kg, the target dose range is 3 to 6 mg/day.<br><small>target_dose_49_58kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 49.5,
+  &quot;weight_max_kg&quot;: 58.4
+ }
+}</pre></details></td><td class="q">“49.5 to 58.4 kg | 3 to 6 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>11</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing 58.5 to 91 kg, the target dose range is 4 to 7 mg/day.<br><small>target_dose_58_91kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 58.5,
+  &quot;weight_max_kg&quot;: 91.0
+ }
+}</pre></details></td><td class="q">“58.5 to 91 kg | 4 to 7 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.2" data-t="other" data-c="llm"><td>12</td><td>2.2</td><td><span class="tag">other</span></td><td>For patients weighing greater than 91 kg, the target dose range is 5 to 7 mg/day.<br><small>target_dose_gt91kg</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;weight_min_kg&quot;: 91.1
+ }
+}</pre></details></td><td class="q">“&gt;91 kg | 5 to 7 mg/day”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="2.3" data-t="other" data-c="code"><td>13</td><td>2.3</td><td><span class="tag">other</span></td><td>Discontinue immediate-release guanfacine treatment when switching to INTUNIV.<br><small>discontinue_ir_guanfacine</small></td><td class="q">“If switching from immediate-release guanfacine, discontinue that treatment”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.3-switch-retitrate<br>sim 0.543</td></tr><tr data-s="2.3" data-t="contraindication" data-c="code"><td>14</td><td>2.3</td><td><span class="tag">contraindication</span></td><td>Do not substitute INTUNIV for immediate-release guanfacine tablets on a milligram-per-milligram basis.<br><small>no_mg_for_mg_substitution</small></td><td class="q">“Do not substitute for immediate-release guanfacine tablets on a milligram-per-milligram basis”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.3-no-mg-for-mg<br>sim 0.597</td></tr><tr data-s="2.4" data-t="dose_max" data-c="code"><td>15</td><td>2.4</td><td><span class="tag">dose_max</span></td><td>The maximum dose for children aged 6 to 12 years is 4 mg/day.<br><small>max_dose_children_6_12</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 4.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ },
+ &quot;population&quot;: {
+  &quot;age_min&quot;: 6.0,
+  &quot;age_max&quot;: 12.0
+ }
+}</pre></details></td><td class="q">“Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.4-max-child<br>sim 0.891</td></tr><tr data-s="2.4" data-t="dose_max" data-c="code"><td>16</td><td>2.4</td><td><span class="tag">dose_max</span></td><td>The maximum dose for adolescents aged 13 to 17 years is 7 mg/day.<br><small>max_dose_adolescents_13_17</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;daily_dose&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 7.0,
+  &quot;unit&quot;: &quot;mg/day&quot;
+ },
+ &quot;population&quot;: {
+  &quot;age_min&quot;: 13.0,
+  &quot;age_max&quot;: 17.0
+ }
+}</pre></details></td><td class="q">“above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.4-max-adolescent<br>sim 0.876</td></tr><tr data-s="2.5" data-t="taper_required" data-c="code"><td>17</td><td>2.5</td><td><span class="tag">taper_required</span></td><td>Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days.<br><small>taper_intuniv</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;dose_decrease&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 1.0,
+  &quot;unit&quot;: &quot;mg&quot;,
+  &quot;interval_days&quot;: 3.0
+ }
+}</pre></details></td><td class="q">“Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.5-taper<br>sim 0.86</td></tr><tr data-s="2.5" data-t="required_monitoring" data-c="clinician"><td>18</td><td>2.5</td><td><span class="tag">required_monitoring</span></td><td>Monitor blood pressure and pulse when reducing the dose or discontinuing the drug.<br><small>monitor_bp_pulse_discontinuation</small></td><td class="q">“Monitor blood pressure and pulse when reducing the dose or discontinuing the drug.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-2.5-taper-monitor<br>sim 0.936</td></tr><tr data-s="2.5" data-t="other" data-c="llm"><td>19</td><td>2.5</td><td><span class="tag">other</span></td><td>Patients/caregivers should be instructed not to discontinue INTUNIV without consulting their health care provider.<br><small>consult_provider_discontinuation</small></td><td class="q">“Patients/caregivers should be instructed not to discontinue INTUNIV without consulting their health care provider.”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">GUAN-2.5-counsel<br>sim 0.662</td></tr><tr data-s="2.6" data-t="other" data-c="clinician"><td>20</td><td>2.6</td><td><span class="tag">other</span></td><td>Consider titration based on patient tolerability when reinitiating patients to the previous maintenance dose after two or more missed consecutive doses.<br><small>missed_doses_reinitiation</small></td><td class="q">“When reinitiating patients to the previous maintenance dose after two or more missed consecutive doses, consider titration based on patient tolerability.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-2.6-missed<br>sim 0.683</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="code"><td>21</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When starting INTUNIV while currently on a strong or moderate CYP3A4 inhibitor, decrease INTUNIV dosage to half the recommended level.<br><small>inhibitor_starting</small></td><td class="q">“Decrease INTUNIV dosage to half the recommended level.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-inhib-start<br>sim 0.633</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="code"><td>22</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When continuing INTUNIV while adding a strong or moderate CYP3A4 inhibitor, decrease INTUNIV dosage to half the recommended level.<br><small>inhibitor_adding</small></td><td class="q">“Decrease INTUNIV dosage to half the recommended level.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-inhib-add<br>sim 0.61</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="code"><td>23</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When continuing INTUNIV while stopping a strong or moderate CYP3A4 inhibitor, increase INTUNIV dosage to recommended level.<br><small>inhibitor_stopping</small></td><td class="q">“Increase INTUNIV dosage to recommended level.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-inhib-stop<br>sim 0.587</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="clinician"><td>24</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When starting INTUNIV while currently on a strong or moderate CYP3A4 inducer, consider increasing INTUNIV dosage up to double the recommended level.<br><small>inducer_starting</small></td><td class="q">“Consider increasing INTUNIV dosage up to double the recommended level.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-2.7-induc-start<br>sim 0.633</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="clinician"><td>25</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When continuing INTUNIV while adding a strong or moderate CYP3A4 inducer, consider increasing INTUNIV dosage up to double the recommended level over 1 to 2 weeks.<br><small>inducer_adding</small></td><td class="q">“Consider increasing INTUNIV dosage up to double the recommended level over 1 to 2 weeks.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-2.7-induc-add<br>sim 0.639</td></tr><tr data-s="2.7" data-t="dose_conversion" data-c="code"><td>26</td><td>2.7</td><td><span class="tag">dose_conversion</span></td><td>When continuing INTUNIV while stopping a strong or moderate CYP3A4 inducer, decrease INTUNIV dosage to recommended level over 1 to 2 weeks.<br><small>inducer_stopping</small></td><td class="q">“Decrease INTUNIV dosage to recommended level over 1 to 2 weeks.(see Table 1)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-induc-stop<br>sim 0.619</td></tr><tr data-s="4" data-t="contraindication" data-c="code"><td>27</td><td>4</td><td><span class="tag">contraindication</span></td><td>INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV, its inactive ingredients, or other products containing guanfacine.<br><small>hypersensitivity_contraindication</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;items&quot;: [
+   &quot;hypersensitivity to guanfacine&quot;,
+   &quot;hypersensitivity to INTUNIV&quot;,
+   &quot;hypersensitivity to inactive ingredients&quot;
+  ]
+ }
+}</pre></details></td><td class="q">“INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-4-hypersensitivity<br>sim 0.93</td></tr><tr data-s="5.1" data-t="required_monitoring" data-c="clinician"><td>28</td><td>5.1</td><td><span class="tag">required_monitoring</span></td><td>Measure heart rate and blood pressure prior to initiation of therapy, following dose increases, and periodically while on therapy.<br><small>monitor_bp_hr_initiation_titration</small></td><td class="q">“Measure heart rate and blood pressure prior to initiation of therapy, following dose increases, and periodically while on therapy.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-5.1-monitor<br>sim 0.895</td></tr><tr data-s="5.1" data-t="other" data-c="clinician"><td>29</td><td>5.1</td><td><span class="tag">other</span></td><td>Titrate INTUNIV slowly in patients with a history of hypotension or underlying conditions that may be worsened by hypotension and bradycardia.<br><small>titrate_slowly_hypotension_history</small></td><td class="q">“Titrate INTUNIV slowly in patients with a history of hypotension, and those with underlying conditions that may be worsened by hypotension and bradycardia; e.g., heart block, bradycardia, cardiovascular disease, vascular disease, cerebrovascular disease, or chronic renal failure.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.1" data-t="required_monitoring" data-c="code"><td>30</td><td>5.1</td><td><span class="tag">required_monitoring</span></td><td>Monitor blood pressure and heart rate and adjust dosages in patients treated concomitantly with antihypertensives or other drugs that can reduce blood pressure or heart rate.<br><small>monitor_concomitant_antihypertensives</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;operator&quot;: &quot;required&quot;,
+  &quot;items&quot;: [
+   &quot;antihypertensives&quot;
+  ]
+ }
+}</pre></details></td><td class="q">“Monitor blood pressure and heart rate, and adjust dosages accordingly in patients treated concomitantly with antihypertensives or other drugs that can reduce blood pressure or heart rate or increase the risk of syncope.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-5.1-antihypertensive<br>sim 0.906</td></tr><tr data-s="5.2" data-t="drug_interaction" data-c="clinician"><td>31</td><td>5.2</td><td><span class="tag">drug_interaction</span></td><td>Consider the potential for additive sedative effects before using INTUNIV with other centrally active depressants.<br><small>consider_additive_sedative_effects</small></td><td class="q">“Before using INTUNIV with other centrally active depressants, consider the potential for additive sedative effects.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.2" data-t="other" data-c="clinician"><td>32</td><td>5.2</td><td><span class="tag">other</span></td><td>Caution patients against operating heavy equipment or driving until they know how they respond to treatment with INTUNIV.<br><small>caution_driving_heavy_equipment</small></td><td class="q">“Caution patients against operating heavy equipment or driving until they know how they respond to treatment with INTUNIV.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.2" data-t="other" data-c="clinician"><td>33</td><td>5.2</td><td><span class="tag">other</span></td><td>Advise patients to avoid use with alcohol.<br><small>avoid_alcohol</small></td><td class="q">“Advise patients to avoid use with alcohol.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.3" data-t="required_monitoring" data-c="clinician"><td>34</td><td>5.3</td><td><span class="tag">required_monitoring</span></td><td>Monitor vital signs frequently in patients with cardiac conduction abnormalities.<br><small>monitor_vital_signs_conduction</small></td><td class="q">“monitor vital signs frequently in patients with cardiac conduction abnormalities”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.3" data-t="required_monitoring" data-c="clinician"><td>35</td><td>5.3</td><td><span class="tag">required_monitoring</span></td><td>Monitor vital signs frequently in patients concomitantly treated with other sympatholytic drugs.<br><small>monitor_vital_signs_sympatholytic</small></td><td class="q">“monitor vital signs frequently in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.3" data-t="other" data-c="clinician"><td>36</td><td>5.3</td><td><span class="tag">other</span></td><td>Titrate INTUNIV slowly in patients with cardiac conduction abnormalities.<br><small>titrate_slowly_conduction</small></td><td class="q">“Titrate INTUNIV slowly and monitor vital signs frequently in patients with cardiac conduction abnormalities”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.3" data-t="other" data-c="clinician"><td>37</td><td>5.3</td><td><span class="tag">other</span></td><td>Titrate INTUNIV slowly in patients concomitantly treated with other sympatholytic drugs.<br><small>titrate_slowly_sympatholytic</small></td><td class="q">“Titrate INTUNIV slowly and monitor vital signs frequently in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.4" data-t="taper_required" data-c="code"><td>38</td><td>5.4</td><td><span class="tag">taper_required</span></td><td>The total daily dose of INTUNIV should be tapered in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.<br><small>taper_rebound_hypertension</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;dose_decrease&quot;,
+  &quot;operator&quot;: &quot;&lt;=&quot;,
+  &quot;value&quot;: 1.0,
+  &quot;unit&quot;: &quot;mg&quot;,
+  &quot;interval_days&quot;: 3.0
+ }
+}</pre></details></td><td class="q">“To minimize the risk of rebound hypertension upon discontinuation, the total daily dose of INTUNIV should be tapered in decrements of no more than 1 mg every 3 to 7 days”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.4" data-t="required_monitoring" data-c="clinician"><td>39</td><td>5.4</td><td><span class="tag">required_monitoring</span></td><td>Blood pressure and heart rate should be monitored when reducing the dose or discontinuing INTUNIV.<br><small>monitor_bp_hr_discontinuation</small></td><td class="q">“Blood pressure and heart rate should be monitored when reducing the dose or discontinuing INTUNIV.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="5.4" data-t="other" data-c="clinician"><td>40</td><td>5.4</td><td><span class="tag">other</span></td><td>Patients should be closely followed for rebound hypertension if abrupt discontinuation occurs.<br><small>follow_up_abrupt_discontinuation</small></td><td class="q">“If abrupt discontinuation occurs (especially with concomitant stimulant use), patients should be closely followed for rebound hypertension.”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">GUAN-5.4-abrupt-followup<br>sim 0.658</td></tr><tr data-s="7" data-t="drug_interaction" data-c="clinician"><td>41</td><td>7</td><td><span class="tag">drug_interaction</span></td><td>For patients taking strong and moderate CYP3A4 inhibitors, consider a dose reduction of INTUNIV.<br><small>intuniv_cyp3a4_inhibitor_interaction</small></td><td class="q">“Strong and moderate CYP3A4 inhibitors, e.g., ketoconazole, fluconazole”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="7" data-t="drug_interaction" data-c="clinician"><td>42</td><td>7</td><td><span class="tag">drug_interaction</span></td><td>For patients taking strong and moderate CYP3A4 inducers, consider a dose increase of INTUNIV.<br><small>intuniv_cyp3a4_inducer_interaction</small></td><td class="q">“Strong and moderate CYP3A4 inducers, e.g., rifampin, efavirenz”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="8.2" data-t="required_monitoring" data-c="llm"><td>43</td><td>8.2</td><td><span class="tag">required_monitoring</span></td><td>Monitor breastfeeding infants exposed to guanfacine through breastmilk for sedation, lethargy, and poor feeding.<br><small>monitor_lactation_symptoms</small></td><td class="q">“Monitor breastfeeding infants exposed to guanfacine through breastmilk for sedation, lethargy, and poor feeding.”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">— not in gold</td></tr><tr data-s="8.4" data-t="min_age" data-c="code"><td>44</td><td>8.4</td><td><span class="tag">min_age</span></td><td>Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.<br><small>min_age_intuniv</small><details><summary>values</summary><pre>{
+ &quot;parameters&quot;: {
+  &quot;quantity&quot;: &quot;age&quot;,
+  &quot;operator&quot;: &quot;&lt;&quot;,
+  &quot;value&quot;: 6.0,
+  &quot;unit&quot;: &quot;years&quot;
+ },
+ &quot;population&quot;: {
+  &quot;age_max&quot;: 5.0
+ }
+}</pre></details></td><td class="q">“Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-8.4-min-age<br>sim 0.925</td></tr><tr data-s="8.6" data-t="other" data-c="clinician"><td>45</td><td>8.6</td><td><span class="tag">other</span></td><td>Dosage reduction may be necessary in patients with significant renal impairment.<br><small>renal_impairment_dosage_adjustment</small></td><td class="q">“It may be necessary to reduce the dosage in patients with significant impairment of renal function [see Clinical Pharmacology (12.3)].”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr><tr data-s="8.7" data-t="other" data-c="clinician"><td>46</td><td>8.7</td><td><span class="tag">other</span></td><td>Dosage reduction may be necessary in patients with significant impairment of hepatic function.<br><small>hepatic_impairment_dosage_adjustment</small><details><summary>values</summary><pre>{
+ &quot;population&quot;: {
+  &quot;other&quot;: &quot;patients with significant impairment of hepatic function&quot;
+ }
+}</pre></details></td><td class="q">“It may be necessary to reduce the dosage in patients with significant impairment of hepatic function”<br><span class="ok">✓ quote found</span></td><td><span class="tag clinician">clinician</span></td><td class="gold">— not in gold</td></tr></tbody></table>
+<script>
+const f=()=>{const q=document.getElementById('q').value.toLowerCase(),s=fs.value,t=ft.value,c=fc.value;let n=0;
+for(const tr of document.querySelectorAll('#tb tr')){const ok=(!q||tr.innerText.toLowerCase().includes(q))&&(!s||tr.dataset.s===s)&&(!t||tr.dataset.t===t)&&(!c||tr.dataset.c===c);
+tr.style.display=ok?'':'none';n+=ok};document.getElementById('n').textContent=n+' shown'};
+['q','fs','ft','fc'].forEach(i=>document.getElementById(i).addEventListener('input',f));f();
+</script></body></html>

@@ -1,0 +1,172 @@
+{
+  "drug": "guanfacine ER",
+  "rules": [
+    {
+      "id": "min_age_6",
+      "rule_type": "min_age",
+      "population": {
+        "age_min": 6.0
+      },
+      "description": "Safety and efficacy have not been established in pediatric patients less than 6 years of age.",
+      "parameters": {
+        "quantity": "age",
+        "operator": ">=",
+        "value": 6.0,
+        "unit": "years"
+      },
+      "checker": "code",
+      "source_section": "Pediatric Use",
+      "source_quote": "Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.",
+      "quote_verified": true
+    },
+    {
+      "id": "start_dose_1mg",
+      "rule_type": "start_dose",
+      "description": "Begin treatment at a dose of 1 mg/day.",
+      "parameters": {
+        "quantity": "daily_dose",
+        "operator": "==",
+        "value": 1.0,
+        "unit": "mg/day"
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "Begin at a dose of 1 mg/day, and adjust in increments of no more than 1 mg/week.",
+      "quote_verified": true
+    },
+    {
+      "id": "titration_step_1mg",
+      "rule_type": "titration_step",
+      "description": "Adjust dose in increments of no more than 1 mg per week.",
+      "parameters": {
+        "quantity": "dose_increase",
+        "operator": "<=",
+        "value": 1.0,
+        "unit": "mg",
+        "interval_days": 7.0
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "adjust in increments of no more than 1 mg/week.",
+      "quote_verified": true
+    },
+    {
+      "id": "max_dose_children",
+      "rule_type": "dose_max",
+      "population": {
+        "age_min": 6.0,
+        "age_max": 12.0
+      },
+      "description": "Doses above 4 mg/day have not been evaluated in children ages 6 to 12 years.",
+      "parameters": {
+        "quantity": "daily_dose",
+        "operator": "<=",
+        "value": 4.0,
+        "unit": "mg/day"
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)",
+      "quote_verified": true
+    },
+    {
+      "id": "max_dose_adolescents",
+      "rule_type": "dose_max",
+      "population": {
+        "age_min": 13.0,
+        "age_max": 17.0
+      },
+      "description": "Doses above 7 mg/day have not been evaluated in adolescents ages 13 to 17 years.",
+      "parameters": {
+        "quantity": "daily_dose",
+        "operator": "<=",
+        "value": 7.0,
+        "unit": "mg/day"
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "doses above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)",
+      "quote_verified": true
+    },
+    {
+      "id": "taper_required_rebound",
+      "rule_type": "taper_required",
+      "description": "Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.",
+      "parameters": {
+        "quantity": "dose_decrease",
+        "operator": "<=",
+        "value": 1.0,
+        "unit": "mg",
+        "interval_days": 3.0
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.",
+      "quote_verified": true
+    },
+    {
+      "id": "contraindication_hypersensitivity",
+      "rule_type": "contraindication",
+      "description": "Contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.",
+      "parameters": {
+        "items": [
+          "hypersensitivity to guanfacine",
+          "hypersensitivity to inactive ingredients"
+        ]
+      },
+      "checker": "llm",
+      "source_section": "Contraindications",
+      "source_quote": "INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.",
+      "quote_verified": true
+    },
+    {
+      "id": "interaction_cyp3a4_inhibitor",
+      "rule_type": "drug_interaction",
+      "description": "Decrease INTUNIV dosage to half the recommended level when using strong and moderate CYP3A4 inhibitors.",
+      "parameters": {
+        "items": [
+          "strong CYP3A4 inhibitors",
+          "moderate CYP3A4 inhibitors"
+        ]
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "Decrease INTUNIV dosage to half the recommended level. (see Table 1 )",
+      "quote_verified": true
+    },
+    {
+      "id": "interaction_cyp3a4_inducer",
+      "rule_type": "drug_interaction",
+      "description": "Consider increasing INTUNIV dosage up to double the recommended level when using strong and moderate CYP3A4 inducers.",
+      "parameters": {
+        "items": [
+          "strong CYP3A4 inducers",
+          "moderate CYP3A4 inducers"
+        ]
+      },
+      "checker": "code",
+      "source_section": "Dosage and Administration",
+      "source_quote": "Consider increasing INTUNIV dosage up to double the recommended level. (see Table 1 )",
+      "quote_verified": true
+    }
+  ],
+  "validation_attempts": 1,
+  "model": "gemini-3.1-flash-lite",
+  "label": {
+    "setid": "b972af81-3a37-40be-9fe1-3ddf59852528",
+    "product": "Intuniv",
+    "effective_time": "20250623",
+    "version": "44",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b972af81-3a37-40be-9fe1-3ddf59852528"
+  },
+  "sections_used": [
+    "Indications and Usage",
+    "Dosage and Administration",
+    "Dosage Forms and Strengths",
+    "Contraindications",
+    "Warnings and Precautions",
+    "Drug Interactions",
+    "Use in Specific Populations",
+    "Pediatric Use"
+  ]
+}

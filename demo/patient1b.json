@@ -1,0 +1,511 @@
+{
+  "patient_id": "synthetic-1b",
+  "person_id": 1,
+  "sex": "M",
+  "birth_date": "2011-06-12",
+  "diagnoses": [
+    "ADHD, combined type (F90.2)",
+    "Autism spectrum disorder (F84.0)",
+    "Insomnia (G47.00)"
+  ],
+  "drug": {
+    "ingredient_rxcui": "40114",
+    "label_set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+    "label_version": "44"
+  },
+  "timeline": [
+    {
+      "date": "2022-05-16",
+      "day": 0,
+      "type": "clinic visit (index)",
+      "age": 10,
+      "structured": {
+        "rx": {
+          "drug_concept_id": 40166121,
+          "rxcui": "862006",
+          "name": "24 HR guanfacine 1 MG Extended Release Oral Tablet",
+          "sig": "Take 1 tablet (1 mg) by mouth at bedtime.",
+          "daily_dose_mg": 1
+        }
+      },
+      "from_notes": {
+        "bp": "98/58",
+        "hr": 84,
+        "weight_kg": 34.1,
+        "height_cm": 139,
+        "allergies": "No Known Allergies",
+        "other_meds": [
+          "cetirizine 10 mg PRN",
+          "melatonin 3 mg PRN"
+        ]
+      },
+      "summary": "Start guanfacine ER 1 mg at bedtime. Cardiac history negative. Counseled not to stop suddenly."
+    },
+    {
+      "date": "2022-05-23",
+      "day": 7,
+      "type": "clinic visit",
+      "age": 10,
+      "structured": {
+        "rx": {
+          "drug_concept_id": 2000000002,
+          "rxcui": "862019",
+          "name": "24 HR guanfacine 3 MG Extended Release Oral Tablet",
+          "sig": "Take 1 tablet (3 mg) by mouth at bedtime.",
+          "daily_dose_mg": 3
+        }
+      },
+      "from_notes": {
+        "bp": "96/56",
+        "hr": 80,
+        "weight_kg": 34.1
+      },
+      "summary": "PLANTED ERROR: increase 1 mg -> 3 mg one week after start."
+    },
+    {
+      "date": "2022-09-03",
+      "day": 110,
+      "type": "telephone encounter",
+      "age": 11,
+      "structured": {
+        "rx": null
+      },
+      "from_notes": {
+        "family_dose_change": "3 mg -> 1 mg x4 nights -> stopped (~2022-08-29)",
+        "bp": null,
+        "hr": null
+      },
+      "summary": "Mother self-tapered then stopped (dizziness, sleepiness at 2 mg). No Rx. Asked for BP/HR check in 2-3 days."
+    },
+    {
+      "date": "2022-10-06",
+      "day": 143,
+      "type": "clinic visit",
+      "age": 11,
+      "structured": {
+        "rx": {
+          "drug_concept_id": 2000000002,
+          "rxcui": "862019",
+          "name": "24 HR guanfacine 3 MG Extended Release Oral Tablet",
+          "sig": "Take 1 tablet (3 mg) by mouth at bedtime.",
+          "daily_dose_mg": 3
+        }
+      },
+      "from_notes": {
+        "bp": "104/62",
+        "hr": 92,
+        "off_drug_days_approx": 38,
+        "outside_bp_2022_09_07": "104/62"
+      },
+      "summary": "Restart at 3 mg after ~5 weeks off (same documentation pattern as Patient 1)."
+    }
+  ],
+  "demo_point": "Code catches the planted titration error at day 7 with no notes needed. Everything else matches Patient 1.",
+  "out_of_scope": "Visit 2023-03-14 (telehealth, day 302) exists in the sheet but is not scored in this demo.",
+  "planted_error": "Visit 2 moved to 2022-05-23 (day 7) and the dose increased 1 mg -> 3 mg. This violates 2.2 'adjust in increments of no more than 1 mg/week'. Later doses follow (3 mg).",
+  "note_quotes_are_from": "Patient 1's original notes; 1b is a structured-data edit, the note text was not rewritten",
+  "rule_results": [
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-2.2-start",
+      "label_subsection": "2.2",
+      "rule": "Start at 1 mg/day, once daily.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-05-16",
+          "value": "first guanfacine ER Rx = 1 mg daily"
+        }
+      ],
+      "reason": "First dose 1 mg/day, once daily."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-8.4-min-age",
+      "label_subsection": "8.4",
+      "rule": "Safety/efficacy not established under age 6.",
+      "strength": "not_established",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-05-16",
+          "value": "age 10 (DOB 2011-06-12)"
+        }
+      ],
+      "reason": "Age 10 >= 6."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-2.4-max-child",
+      "label_subsection": "2.4",
+      "rule": "Doses >4 mg/day not evaluated in ages 6-12.",
+      "strength": "not_established",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-05-16",
+          "value": "1 mg/day, age 10"
+        }
+      ],
+      "reason": "1 <= 4 mg/day."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-5.1-monitor",
+      "label_subsection": "5.1",
+      "rule": "Measure BP and HR before start, after increases, and periodically.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm (synthetic data has vitals only in note text)",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "BP today 98/58, HR 84, both within normal range for age and height."
+        }
+      ],
+      "reason": "BP and HR measured prior to initiation."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-4-hypersensitivity",
+      "label_subsection": "4",
+      "rule": "Contraindicated with prior hypersensitivity to guanfacine products.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm (allergies only in note text)",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "ALLERGIES: No Known Allergies"
+        }
+      ],
+      "reason": "No guanfacine hypersensitivity documented."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-2.5-counsel",
+      "label_subsection": "2.5",
+      "rule": "Instruct patient/caregiver not to stop without consulting the provider.",
+      "strength": "recommended",
+      "checker_planned": "llm",
+      "checker_used": "llm",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "We counseled mother not to stop this medication suddenly given risk of rebound hypertension, and to call our office before any change."
+        }
+      ],
+      "reason": "Caregiver instructed not to discontinue without consulting."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-2.2-target",
+      "label_subsection": "2.2",
+      "rule": "Maintenance target 0.05-0.12 mg/kg/day (1-7 mg/day total).",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "not_applicable",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "Weight: 34.1 kg"
+        }
+      ],
+      "reason": "Titration phase: 1 mg / 34.1 kg = 0.029 mg/kg/d is below target, which is expected at start."
+    },
+    {
+      "visit_date": "2022-05-16",
+      "rule_id": "GUAN-2.7-inhib-start",
+      "label_subsection": "2.7",
+      "rule": "Starting while on a CYP3A4 inhibitor: half the recommended dose.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "llm (med list only in note text)",
+      "expected": "not_applicable",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "cetirizine 10 mg tablet - Take 10 mg by mouth daily as needed"
+        }
+      ],
+      "reason": "Co-meds cetirizine and melatonin are not CYP3A4 modulators named in the label. VERIFY against a class list; label examples are not exhaustive."
+    },
+    {
+      "visit_date": "2022-05-23",
+      "rule_id": "GUAN-2.2-titration",
+      "label_subsection": "2.2",
+      "rule": "Increase by no more than 1 mg per week.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "deviation",
+      "routed_to": "flag (prescriber deviation)",
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-05-23",
+          "value": "1 mg (05/16) -> 3 mg (05/23): +2 mg after 7 days"
+        }
+      ],
+      "reason": "+2 mg in 7 days; label allows at most +1 mg/week (max 2 mg on day 7)."
+    },
+    {
+      "visit_date": "2022-05-23",
+      "rule_id": "GUAN-2.2-table1",
+      "label_subsection": "2.2",
+      "rule": "Weight-band target ranges from Table 1.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "Weight: 34.1 kg"
+        }
+      ],
+      "reason": "3 mg is inside the 34-41.4 kg band (2-4 mg/day); 3/34.1 = 0.088 mg/kg/d. Only the speed of the increase is wrong."
+    },
+    {
+      "visit_date": "2022-05-23",
+      "rule_id": "GUAN-2.4-max-child",
+      "label_subsection": "2.4",
+      "rule": "Doses >4 mg/day not evaluated in ages 6-12.",
+      "strength": "not_established",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-05-23",
+          "value": "3 mg/day, age 10"
+        }
+      ],
+      "reason": "3 <= 4 mg/day."
+    },
+    {
+      "visit_date": "2022-05-23",
+      "rule_id": "GUAN-2.6-missed",
+      "label_subsection": "2.6",
+      "rule": "After >=2 consecutive missed doses, consider re-titrating.",
+      "strength": "consider",
+      "checker_planned": "llm",
+      "checker_used": "llm",
+      "expected": "not_applicable",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-23",
+          "quote": "Mother reports she has given it every night and has not missed doses.",
+          "note_text_from": "Patient 1 note of 2022-06-13 (reused)"
+        }
+      ],
+      "reason": "No missed doses."
+    },
+    {
+      "visit_date": "2022-05-23",
+      "rule_id": "GUAN-5.1-monitor",
+      "label_subsection": "5.1",
+      "rule": "Measure BP and HR before start, after increases, and periodically.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm (synthetic data has vitals only in note text)",
+      "expected": "needs_clinician",
+      "routed_to": "clinician",
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-23",
+          "quote": "BP 96/56, HR 80.",
+          "note_text_from": "Patient 1 note of 2022-06-13 (reused)"
+        },
+        {
+          "source": "note",
+          "date": "2022-09-03",
+          "quote": "No BP measured at home - family does not have a cuff."
+        }
+      ],
+      "reason": "Vitals taken at the visit where the increase was ordered; no BP/HR while on 3 mg (05/23 to ~08/25). No time window in the label, so routed, not flagged."
+    },
+    {
+      "visit_date": "2022-09-03",
+      "rule_id": "GUAN-2.5-taper",
+      "label_subsection": "2.5",
+      "rule": "When stopping, taper by <=1 mg every 3-7 days.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm (not visible in structured data: no Rx row)",
+      "expected": "not_applicable",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-09-03",
+          "quote": "She reduced the dose to 1 mg on her own for four nights and then stopped it altogether. Last dose was five days ago."
+        }
+      ],
+      "reason": "Family-initiated, so not a prescriber action. (For reference, 1 mg steps with a 4-day hold would satisfy <=1 mg every 3-7 days.)"
+    },
+    {
+      "visit_date": "2022-09-03",
+      "rule_id": "GUAN-2.5-taper-monitor",
+      "label_subsection": "2.5",
+      "rule": "Monitor BP and pulse when reducing or stopping.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-09-03",
+          "quote": "Asked her to have BP and HR checked at the pediatrician's office or a pharmacy in the next 2-3 days and to call back with the numbers."
+        },
+        {
+          "source": "note",
+          "date": "2022-10-06",
+          "quote": "BP was checked at the pediatrician's office on 09/07 and was 104/62."
+        }
+      ],
+      "reason": "Prescriber ordered BP and HR as soon as the stop was known. Note: the 09/07 result documents BP only, not HR."
+    },
+    {
+      "visit_date": "2022-09-03",
+      "rule_id": "GUAN-2.5-counsel",
+      "label_subsection": "2.5",
+      "rule": "Instruct patient/caregiver not to stop without consulting the provider.",
+      "strength": "recommended",
+      "checker_planned": "llm",
+      "checker_used": "llm",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-09-03",
+          "quote": "Reviewed again that guanfacine should not be stopped abruptly because of rebound hypertension, tachycardia and agitation."
+        }
+      ],
+      "reason": "Re-counseled."
+    },
+    {
+      "visit_date": "2022-10-06",
+      "rule_id": "GUAN-2.2-titration",
+      "label_subsection": "2.2",
+      "rule": "Increase by no more than 1 mg per week.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "structured",
+          "date": "2022-10-06",
+          "value": "last Rx 3 mg (05/23) -> 3 mg (10/06): no increase"
+        }
+      ],
+      "reason": "Structured data alone sees a continuation at the same dose, so the check passes."
+    },
+    {
+      "visit_date": "2022-10-06",
+      "rule_id": "GUAN-2.6-missed",
+      "label_subsection": "2.6",
+      "rule": "After >=2 consecutive missed doses, consider re-titrating.",
+      "strength": "consider",
+      "checker_planned": "llm",
+      "checker_used": "llm",
+      "expected": "needs_clinician",
+      "routed_to": "clinician",
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-10-06",
+          "quote": "He has now been off medication approximately five weeks."
+        },
+        {
+          "source": "note",
+          "date": "2022-10-06",
+          "quote": "We discussed several options with mother today: restarting at 1 mg, restarting at 2 mg with closer monitoring and a clear plan to drop back, or moving to a stimulant trial."
+        },
+        {
+          "source": "note",
+          "date": "2022-10-06",
+          "quote": "Mother asked specifically to try 2 mg again now that she knows what symptoms to watch for, and we agreed to this through shared decision making"
+        }
+      ],
+      "reason": "~38 days off (>= 2 consecutive missed doses), restarted at the previous maintenance dose without re-titration. The label says 'consider titration based on patient tolerability'; prior dose-limiting dizziness at 2 mg makes tolerability relevant. A reason is documented, so the case goes to a clinician instead of being auto-flagged."
+    },
+    {
+      "visit_date": "2022-10-06",
+      "rule_id": "GUAN-5.1-monitor",
+      "label_subsection": "5.1",
+      "rule": "Measure BP and HR before start, after increases, and periodically.",
+      "strength": "required",
+      "checker_planned": "code",
+      "checker_used": "llm (synthetic data has vitals only in note text)",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-10-06",
+          "quote": "BP 104/62, HR 92, no change on standing in clinic today."
+        }
+      ],
+      "reason": "BP/HR measured before re-initiation."
+    },
+    {
+      "visit_date": "2022-10-06",
+      "rule_id": "GUAN-2.2-table1",
+      "label_subsection": "2.2",
+      "rule": "Weight-band target ranges from Table 1.",
+      "strength": "recommended",
+      "checker_planned": "code",
+      "checker_used": "code",
+      "expected": "concordant",
+      "routed_to": null,
+      "evidence": [
+        {
+          "source": "note",
+          "date": "2022-05-16",
+          "quote": "Weight: 34.1 kg"
+        }
+      ],
+      "reason": "3 mg is within the 2-4 mg band (weight 34.1 kg from 05/16; VERIFY stale weight)."
+    }
+  ]
+}
