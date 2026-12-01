@@ -57,6 +57,10 @@ FALLBACK_EFFORT = "medium"         # LLM verdicts for rules the solver can't che
 
 LABEL_MODEL = "gemini-3.1-flash-lite"   # label -> rules (public label text only); passed to label_to_rules.py
 LABEL_MODE = "per_section"              # "per_section" (needs spl_sections.py) or "whole_label"
+LABEL_SCHEMA = "v2"                     # "v2" = rules_schema.py (grounded: weight bands, strength, LOINC); needs per_section.
+                                        # Falls back to "v1" automatically if rules_schema.py / spl_sections.py are missing.
+RXNAV = "https://rxnav.nlm.nih.gov/REST/rxcui.json"   # public RxNorm lookup for ingredient RxCUIs (v2 needs one)
+KNOWN_RXCUI = {"guanfacine": "40114"}   # pinned; others are looked up on RxNav and cached
 
 CACHE_DIR = Path("concordance_cache")   # rules per label, timelines per patient, fallback verdicts
 REMOTE_FOLLOWUP_DAYS = 45               # remote visit: vitals may come from the next in-person visit within this window
@@ -65,7 +69,9 @@ PLAUSIBILITY = [("hr", 40, 200), ("sbp", 60, 200), ("dbp", 30, 130), ("weight_kg
 
 REQUIRED_COLUMNS = ["person_id", "note_id", "note_date", "note_text", "index_drug_concept_name"]
 OPTIONAL_COLUMNS = ["age_at_visit", "visit_modality", "note_type", "note_role", "prescription_index_date"]
-VERDICTS = ["concordant", "deviation", "not_applicable", "insufficient_information"]
+VERDICTS = ["concordant", "deviation", "needs_clinician", "not_applicable", "insufficient_information"]
+# needs_clinician = care falls outside a rule whose label strength is "consider" or "not_established"
+# (e.g. "doses above 4 mg/day have not been evaluated") -> worth a look, not a deviation
 
 # ---------------------------------------------------------------------------- medication registry
 # ingredient + formulation -> which DailyMed label to use. A pinned set ID always wins; otherwise the label
@@ -208,6 +214,43 @@ def _import_label_to_rules():
     return l2r
 
 
+def _label_mode() -> tuple[str, str]:
+    """(mode, schema) actually usable given which of the partner's files are present."""
+    import importlib.util
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    def _has(name):
+        if name in sys.modules:
+            return True
+        try:
+            return importlib.util.find_spec(name) is not None
+        except (ValueError, ImportError):
+            return False
+    has_sections, has_v2 = _has("spl_sections"), _has("rules_schema")
+    mode = LABEL_MODE if (LABEL_MODE == "whole_label" or has_sections) else "whole_label"
+    schema = "v2" if (LABEL_SCHEMA == "v2" and mode == "per_section" and has_v2) else "v1"
+    return mode, schema
+
+
+def ingredient_rxcui(name: str) -> Optional[str]:
+    """RxNorm ingredient RxCUI (needed by schema v2). Pinned values first, then RxNav, cached on disk."""
+    if name in KNOWN_RXCUI:
+        return KNOWN_RXCUI[name]
+    cache = CACHE_DIR / "rxcui.json"
+    known = json.loads(cache.read_text()) if cache.exists() else {}
+    if name not in known:
+        try:
+            r = requests.get(RXNAV, params={"name": name, "search": 0}, timeout=20)
+            ids = (r.json().get("idGroup") or {}).get("rxnormId") or []
+            known[name] = ids[0] if ids else None
+        except Exception:
+            known[name] = None
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(known))
+    return known[name]
+
+
 def get_rules(med: dict, progress: Callable = _progress_noop, use_cache: bool = True,
               rules_override: Optional[str] = None) -> dict:
     """Returns {"rules": [matcher-format rules], "label": {...}, "source": ..., "stats": {...}}."""
@@ -224,7 +267,8 @@ def get_rules(med: dict, progress: Callable = _progress_noop, use_cache: bool = 
     else:
         progress("rules", f"looking up the '{med['label_query']}' label on DailyMed")
         setid = l2r.resolve_setid(med["label_query"], "name")
-    cache = CACHE_DIR / "rules" / f"{setid}_{LABEL_MODE}.json"
+    mode, schema = _label_mode()
+    cache = CACHE_DIR / "rules" / f"{setid}_{mode}_{schema}.json"
     if use_cache and cache.exists():
         progress("rules", f"loaded cached rules for label {setid}")
         raw = json.loads(cache.read_text())
@@ -233,15 +277,17 @@ def get_rules(med: dict, progress: Callable = _progress_noop, use_cache: bool = 
         xml = l2r.fetch_spl_bytes(setid)
         root = l2r.ET.fromstring(xml)
         usage = l2r.Usage()
-        if LABEL_MODE == "per_section":
+        if mode == "per_section":
             from spl_sections import parse_spl
             meta, chunks = parse_spl(xml)
             sections = {f"{c.number} {c.title}": c.text for c in chunks}
             l2r.FAILED_SECTIONS.clear()
             progress("rules", f"extracting rules from {len(chunks)} label subsections (Gemini)")
-            args = Namespace(vertex=False, schema="v1", model=LABEL_MODEL, id_prefix=med["ingredient"][:4].upper(),
-                             drug_label=f"{med['ingredient']} {med['formulation']}", ingredient_rxcui=None,
-                             ingredient_name=med["ingredient"], product_rxcuis=[])
+            rx_name = "amphetamine" if med["ingredient"] == "amphetamine salts" else med["ingredient"]
+            args = Namespace(vertex=False, schema=schema, model=LABEL_MODEL, id_prefix=med["ingredient"][:4].upper(),
+                             drug_label=f"{med['ingredient']} {med['formulation']}",
+                             ingredient_rxcui=ingredient_rxcui(rx_name) if schema == "v2" else None,
+                             ingredient_name=rx_name, product_rxcuis=[])
             raw = l2r.extract_rules_per_section(chunks, meta, args, usage)
         else:
             sections = l2r.extract_sections(root)
@@ -253,9 +299,10 @@ def get_rules(med: dict, progress: Callable = _progress_noop, use_cache: bool = 
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(raw, indent=2))
     rules = [adapt_rule(r) for r in raw["rules"]]
+    raw_schema = "v2" if any("provenance" in r for r in raw["rules"]) else "v1"
     n_code = sum(r["checker"] == "code" for r in rules)
     progress("rules", f"{len(rules)} rules ({n_code} checkable by the solver)")
-    return {"rules": rules, "label": raw.get("label", {}), "source": "extracted",
+    return {"rules": rules, "label": raw.get("label", {}), "source": f"extracted (schema {raw_schema})",
             "stats": {"n_rules": len(rules), "n_solver_checkable": n_code,
                       "n_quote_verified": sum(bool(r.get("quote_verified")) for r in rules),
                       "failed_sections": raw.get("failed_sections", [])}}
@@ -280,12 +327,48 @@ def _timings(text: str) -> list[str]:
     return out
 
 
+def _daily_range(dose: dict) -> dict:
+    """v2 doses may be per administration ('mg' + frequency_per_day) or a maxDosePerPeriod; checkers want mg/d."""
+    dose = json.loads(json.dumps(dose or {}))
+    dose.setdefault("weight_bands", [])
+    freq = dose.get("frequency_per_day")
+    rng = dose.get("dose_range")
+    if rng and freq:
+        for k in ("low", "high"):
+            q = rng.get(k)
+            if q and q.get("unit") == "mg":
+                rng[k] = {"value": q["value"] * freq, "unit": "mg/d"}
+    mdp = dose.get("max_dose_per_period")
+    if mdp and not (rng and rng.get("high")):
+        q, days = mdp["dose"], mdp.get("period_days") or 1
+        if "kg" not in q.get("unit", ""):
+            dose["dose_range"] = {**(rng or {}), "high": {"value": q["value"] / days, "unit": "mg/d"}}
+    return dose
+
+
+def _adapt_v2(r: dict) -> dict:
+    prov = r.get("provenance") or {}
+    rtype = r.get("rule_type")
+    values = {"dose": _daily_range(r.get("dose")), "population": r.get("population") or {}}
+    if r.get("monitoring"):
+        values["monitoring"] = r["monitoring"]
+    if r.get("interaction"):
+        values["interaction"] = r["interaction"]
+    checker = "code" if (r.get("checker") == "code" and rtype in CHECKER_TYPES) else "llm"
+    return {"id": r.get("rule_id"), "type": rtype, "rule": r.get("statement", ""),
+            "label_quote": prov.get("source_quote", ""), "section": prov.get("label_subsection", ""),
+            "strength": r.get("strength", "unspecified"), "quote_verified": prov.get("quote_verified"),
+            "checker": checker, "values": values, "original": r}
+
+
 def adapt_rule(r: dict) -> dict:
     """Partner's v1 schema (id, rule_type, population, parameters, source_quote...) -> the gold format the
     checkers read (id, type, checker, values{dose, population, monitoring}). Anything that can't be expressed
     numerically becomes checker='llm' and is judged by the LLM fallback."""
     if "values" in r and "type" in r:   # already matcher format (gold JSON)
         return r
+    if "provenance" in r:               # schema v2 (rules_schema.py): same building blocks as the gold format
+        return _adapt_v2(r)
     p, pop = r.get("parameters") or {}, r.get("population") or {}
     rtype, val, unit = r.get("rule_type"), p.get("value"), _unit(p.get("unit"))
     population = {k2: pop[k1] for k1, k2 in [("age_min", "age_min_years"), ("age_max", "age_max_years")] if pop.get(k1) is not None}
@@ -763,7 +846,7 @@ def llm_fallback(df, person_id, drug, rules, client: SecureGPT, use_cache=True, 
     schema = {"type": "object", "properties": {"rule_verdicts": {"type": "array", "items": {
         "type": "object",
         "properties": {"rule_id": {"type": "string", "enum": ids}, "reasoning": {"type": "string"},
-                       "verdict": {"type": "string", "enum": VERDICTS},
+                       "verdict": {"type": "string", "enum": [x for x in VERDICTS if x != "needs_clinician"]},
                        "evidence_note_ids": {"type": "array", "items": {"type": "integer"}},
                        "evidence_quotes": {"type": "array", "items": {"type": "string"}}},
         "required": ["rule_id", "reasoning", "verdict", "evidence_note_ids", "evidence_quotes"],
@@ -857,6 +940,9 @@ def run_patient(df: pd.DataFrame, person_id, progress: Callable = _progress_noop
             v["evidence_quotes"] = f.get("evidence_quotes", [])
         verdicts.append(v)
     _age_propagation(verdicts)
+    for v in verdicts:   # label strength decides how binding a departure is (rules_schema.py Strength)
+        if v["verdict"] == "deviation" and by_id[v["rule_id"]].get("strength") in ("consider", "not_established"):
+            v["verdict"] = "needs_clinician"
     for v in verdicts:
         r = by_id[v["rule_id"]]
         v.update(rule=r.get("rule", ""), label_quote=r.get("label_quote", ""), section=r.get("section", ""),
@@ -882,6 +968,7 @@ def run_patient(df: pd.DataFrame, person_id, progress: Callable = _progress_noop
                              "label": rs["label"], "rules_source": rs["source"], "rule_stats": rs["stats"]},
         "summary": summary,
         "deviations": [v for v in verdicts if v["verdict"] == "deviation"],
+        "needs_clinician": [v for v in verdicts if v["verdict"] == "needs_clinician"],
         "verdicts": verdicts,
         "data_validity_issues": issues,
         "timeline": clean[[c for c in timeline_cols if c in clean.columns]].to_dict(orient="records"),
@@ -911,18 +998,23 @@ def sample_result() -> dict:
         v("GUAN-2.5-taper", "taper_required", "not_applicable", "drug never stopped", rule="Taper by <=1 mg every 3-7 days."),
         v("GUAN-7-cyp3a4", "drug_interaction", "not_applicable", "No CYP3A4 inhibitors documented.", src="llm",
           rule="Halve the dose with strong CYP3A4 inhibitors."),
+        v("GUAN-2.4-max-child", "dose_max", "needs_clinician", "5.0 mg/day outside 0.00-4.00", notes=[103],
+          facts=["fact n103_dose=5.0", "rule 0.00<=dose<=4.00"], rule="Doses above 4 mg/day not evaluated in ages 6-12.",
+          quote="Increase to 5 mg."),
     ]
+    verdicts[-1]["strength"] = "not_established"
     summary = {k: sum(x["verdict"] == k for x in verdicts) for k in VERDICTS}
-    summary.update(n_rules=len(verdicts), n_solver=4, n_llm=1, n_data_issues=1)
+    summary.update(n_rules=len(verdicts), n_solver=5, n_llm=1, n_data_issues=1)
     return {
         "person_id": "SAMPLE-0001", "run_at": "2026-12-01T00:00:00+00:00",
         "index_medication": {"concept_name": "24 HR guanfacine 1 MG Extended Release Oral Tablet [Intuniv]",
                              "ingredient": "guanfacine", "formulation": "ER",
                              "label": {"setid": "b972af81-3a37-40be-9fe1-3ddf59852528", "product": "INTUNIV",
                                        "version": "00", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b972af81-3a37-40be-9fe1-3ddf59852528"},
-                             "rules_source": "extracted", "rule_stats": {"n_rules": 5, "n_solver_checkable": 4, "n_quote_verified": 5}},
+                             "rules_source": "extracted", "rule_stats": {"n_rules": 6, "n_solver_checkable": 5, "n_quote_verified": 6}},
         "summary": summary,
         "deviations": [x for x in verdicts if x["verdict"] == "deviation"],
+        "needs_clinician": [x for x in verdicts if x["verdict"] == "needs_clinician"],
         "verdicts": verdicts,
         "data_validity_issues": [{"note_id": 103, "check": "vitals at remote visit (likely copied forward)", "core": ["remote visit"]}],
         "timeline": [
