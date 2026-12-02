@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#8c1515"        # Stanford cardinal, same as the poster
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f1ea"
+textColor = "#1a1a1a"
+font = "sans serif"
+
+[server]
+address = "localhost"            # demo stays on this computer
+
+[browser]
+gatherUsageStats = false

@@ -7,7 +7,7 @@ Label → grounded, machine-checkable rules. Public DailyMed labels + synthetic 
 | file | what it is |
 |---|---|
 | `rules_schema.py` | Pydantic v2 schema (v2.0.0). **The contract with patient matching.** `python rules_schema.py` prints the Gemini-safe schema. |
-| `build_gold.py` → `gold/guanfacine_er_gold_v2.json` | 25 atomic guanfacine ER gold rules (17 `core` = the original 10 split into single checks; 8 `proposed` = explicit label rules missing from v1). Quotes are verbatim from SPL v44. |
+| `build_gold.py` → `gold/guanfacine_er_gold_v2.json` | 17 atomic guanfacine ER gold rules = Yannick's original 10-rule table split into single checks. Quotes are verbatim from SPL v44. (`python build_gold.py --with-proposed` adds 8 extra label rules, 25 total; not used for reported results.) |
 | `data/intuniv_v44_sections.md` | Label text used to verify every gold quote. |
 | `score_rules.py` | Scores a run against gold: recall, precision, quote failures, per-rule table; writes the miss-classification CSV (Task 3). |
 | `label_to_rules.py` | Your script, with new flags: `--per-section`, `--schema v2`, `--dry-run`, cost per run. Default run is unchanged (baseline). |
@@ -86,3 +86,21 @@ Verdicts per rule per visit: `concordant` / `deviation` / `not_applicable` / `ne
 - IR guanfacine product list for the conversion rules.
 - Real OMOP: are vitals, allergies, and meds structured or notes-only? This decides whether `checker` is `code` or `llm`.
 - Real OMOP drug_concept_ids are real concepts (per Coco): join CONCEPT (vocabulary_id='RxNorm') → concept_code = RxCUI. Only the synthetic sheet uses placeholders (2000000001/2 for 2 mg and 3 mg); the demo matches those by drug name.
+
+## Demo (`demo_app.py`)
+
+```bash
+.venv/bin/pip install streamlit pandas z3-solver openpyxl matplotlib
+.venv/bin/streamlit run demo_app.py        # http://localhost:8501
+```
+
+Tabs: Abstract → 1 FDA label → 2 Chunking → 3 Chunk → rules → 4 Score vs gold → 5 Duplicates → 6 Verdict.
+Everything loads from saved results (`runs/`, `demo_cache/`), so no API key is needed to click through.
+The two "run live" buttons call Gemini via Hopscotch (`.env`): rule extraction (≈$0.04) and one **synthetic** patient.
+Tab 6 runs `concordance_pipeline.py` on synthetic Intuniv patients 1, 2, 9 with `demo_clients.HopscotchNotesClient`
+in place of SecureGPT; that swap is for synthetic data only, real notes must go through SecureGPT.
+
+- Hand-review decisions for each run: `runs/*.matches.json` (`score_rules.py --matches` reproduces 8/17, 16/17, 16/17).
+- Poster figure: `python poster/make_poster_figure.py` → `poster/rule_extraction_poster.{png,pdf}`.
+- Note for `concordance_pipeline.py`: `--rules <file>` skips `adapt_rule`, so a v2 rules file fails in the solver;
+  the demo pre-adapts the rules (`demo_cache/v2_rules_adapted.json`).

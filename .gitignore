@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.DS_Store
+runs/live_v2.*
+concordance_cache/
