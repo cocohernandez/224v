@@ -1,0 +1,2 @@
+gold_rule_id,tier,rule_type,label_subsection,source_kind,status,category (wrong_section_retrieved | buried_in_table | too_implicit | other),suggested_category,one_line_reason,gold_quote
+GUAN-2.2-max-adjunctive,core,dose_max,2.2,paragraph,missed,,too_implicit,,Doses above 4 mg/day have not been studied in adjunctive trials.

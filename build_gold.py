@@ -187,8 +187,12 @@ V1_TABLE = {1: "start_dose: start at 1 mg once daily", 2: "titration_step: incre
             9: "contraindication: hypersensitivity", 10: "other: re-titrate after >=2 missed doses"}
 
 if __name__ == "__main__":
-    rules = [r for r, _ in RULES]
-    meta = {r["rule_id"]: m for r, m in RULES}
+    import sys
+    # Default: only the 17 core rules (Yannick's original 10-rule table, split into atomic checks).
+    # The 8 "proposed" extras stay defined above but are left out unless --with-proposed is given.
+    keep = RULES if "--with-proposed" in sys.argv else [(r, m) for r, m in RULES if m["tier"] == "core"]
+    rules = [r for r, _ in keep]
+    meta = {r["rule_id"]: m for r, m in keep}
     rs = RuleSet(drug_name="guanfacine ER (Intuniv)", set_id=SET_ID, label_version=VERSION,
                  label_effective_date=EFF, rules=rules)          # raises if anything is invalid
     out = {"ruleset": json.loads(rs.model_dump_json(exclude_none=True)), "gold_meta": meta,

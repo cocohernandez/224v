@@ -1,0 +1,316 @@
+{
+  "reviewed_by": "Coco + Claude (hand review, 2026-12-01)",
+  "gold": {
+    "GUAN-2.2-start": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.2-start"
+    },
+    "GUAN-2.2-titration": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.2-titrate"
+    },
+    "GUAN-2.2-target": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.4-target-child",
+      "note": "extracted from \u00a72.4 (the label repeats it there), split by age"
+    },
+    "GUAN-2.4-max-child": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.4-max-child"
+    },
+    "GUAN-2.4-max-adolescent": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.4-max-adolescent"
+    },
+    "GUAN-2.2-max-adjunctive": {
+      "status": "missed",
+      "extracted_id": null,
+      "note": "'Doses above 4 mg/day have not been studied in adjunctive trials' not extracted"
+    },
+    "GUAN-2.3-no-mg-for-mg": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.3-no-mg-substitution"
+    },
+    "GUAN-2.3-switch-retitrate": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.3-discontinue-IR"
+    },
+    "GUAN-2.5-taper": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.5-taper"
+    },
+    "GUAN-2.5-taper-monitor": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.5-monitoring"
+    },
+    "GUAN-2.6-missed": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.6-missed-dose-reinitiation"
+    },
+    "GUAN-2.7-inhib-start": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.7-inhibitor-start"
+    },
+    "GUAN-2.7-inhib-add": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.7-inhibitor-add"
+    },
+    "GUAN-2.7-induc-start": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.7-inducer-start"
+    },
+    "GUAN-2.7-induc-add": {
+      "status": "matched",
+      "extracted_id": "GUAN-2.7-inducer-add"
+    },
+    "GUAN-5.1-monitor": {
+      "status": "matched",
+      "extracted_id": "GUAN-5.1-monitor-1"
+    },
+    "GUAN-4-hypersensitivity": {
+      "status": "matched",
+      "extracted_id": "GUAN-4-hypersensitivity"
+    }
+  },
+  "extracted": {
+    "GUAN-1-indication-monotherapy": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-1-indication-adjunctive": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.1-swallow": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.1-crush": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.1-food": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.2-admin": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.2-start": {
+      "status": "matched",
+      "gold_id": "GUAN-2.2-start",
+      "category": "gold"
+    },
+    "GUAN-2.2-titrate": {
+      "status": "matched",
+      "gold_id": "GUAN-2.2-titration",
+      "category": "gold"
+    },
+    "GUAN-2.2-weight-table": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.3-discontinue-IR": {
+      "status": "matched",
+      "gold_id": "GUAN-2.3-switch-retitrate",
+      "category": "gold"
+    },
+    "GUAN-2.3-no-mg-substitution": {
+      "status": "matched",
+      "gold_id": "GUAN-2.3-no-mg-for-mg",
+      "category": "gold"
+    },
+    "GUAN-2.4-target-child": {
+      "status": "matched",
+      "gold_id": "GUAN-2.2-target",
+      "category": "gold"
+    },
+    "GUAN-2.4-target-adolescent": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "gold",
+      "note": "second half of GUAN-2.2-target"
+    },
+    "GUAN-2.4-max-child": {
+      "status": "matched",
+      "gold_id": "GUAN-2.4-max-child",
+      "category": "gold"
+    },
+    "GUAN-2.4-max-adolescent": {
+      "status": "matched",
+      "gold_id": "GUAN-2.4-max-adolescent",
+      "category": "gold"
+    },
+    "GUAN-2.5-counseling": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.5-monitoring": {
+      "status": "matched",
+      "gold_id": "GUAN-2.5-taper-monitor",
+      "category": "gold"
+    },
+    "GUAN-2.5-taper": {
+      "status": "matched",
+      "gold_id": "GUAN-2.5-taper",
+      "category": "gold"
+    },
+    "GUAN-2.6-missed-dose-reinitiation": {
+      "status": "matched",
+      "gold_id": "GUAN-2.6-missed",
+      "category": "gold"
+    },
+    "GUAN-2.7-inhibitor-start": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-inhib-start",
+      "category": "gold"
+    },
+    "GUAN-2.7-inhibitor-add": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-inhib-add",
+      "category": "gold"
+    },
+    "GUAN-2.7-inhibitor-stop": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-2.7-inducer-start": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-induc-start",
+      "category": "gold"
+    },
+    "GUAN-2.7-inducer-add": {
+      "status": "matched",
+      "gold_id": "GUAN-2.7-induc-add",
+      "category": "gold"
+    },
+    "GUAN-2.7-inducer-stop": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-3-forms": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "off_target",
+      "note": "tablet sizes, not a prescribing rule"
+    },
+    "GUAN-4-hypersensitivity": {
+      "status": "matched",
+      "gold_id": "GUAN-4-hypersensitivity",
+      "category": "gold"
+    },
+    "GUAN-5.1-monitor-1": {
+      "status": "matched",
+      "gold_id": "GUAN-5.1-monitor",
+      "category": "gold"
+    },
+    "GUAN-5.1-caution-1": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.1-counseling-1": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.1-monitor-2": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.2-additive-sedation": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.2-counseling-driving": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.2-counseling-alcohol": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.3-titrate-slowly": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.3-monitor-vitals": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-5.4-taper": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "duplicate",
+      "duplicate_of": "GUAN-2.5-taper"
+    },
+    "GUAN-5.4-monitor": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "duplicate",
+      "duplicate_of": "GUAN-2.5-monitoring"
+    },
+    "GUAN-7-CYP3A4-inhibitor": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "duplicate",
+      "duplicate_of": "GUAN-2.7-inhibitor-add"
+    },
+    "GUAN-7-CYP3A4-inducer": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "duplicate",
+      "duplicate_of": "GUAN-2.7-inducer-add"
+    },
+    "GUAN-8.1-registry": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "off_target",
+      "note": "pregnancy registry"
+    },
+    "GUAN-8.2-monitor-infant": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "off_target",
+      "note": "about a breastfed infant, not the patient"
+    },
+    "GUAN-8.4-min-age": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-8.5-geriatric-not-established": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "off_target",
+      "note": "elderly patients, not pediatric"
+    },
+    "GUAN-8.6-renal-reduction": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    },
+    "GUAN-8.7-hepatic-reduction": {
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
+    }
+  }
+}

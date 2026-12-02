@@ -1,0 +1,2160 @@
+{
+  "drug": "guanfacine ER (Intuniv)",
+  "rules": [
+    {
+      "rule_id": "GUAN-1-indication-monotherapy",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "indication",
+      "statement": "INTUNIV is indicated for the treatment of ADHD as monotherapy.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "1",
+        "source_kind": "paragraph",
+        "source_quote": "INTUNIV\u00ae is indicated for the treatment of Attention Deficit Hyperactivity Disorder (ADHD) as monotherapy",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-1-indication-adjunctive",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "indication",
+      "statement": "INTUNIV is indicated for the treatment of ADHD as adjunctive therapy to stimulant medications.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "1",
+        "source_kind": "paragraph",
+        "source_quote": "and as adjunctive therapy to stimulant medications",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.1-swallow",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "administration",
+      "statement": "Swallow tablets whole.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.1",
+        "source_kind": "paragraph",
+        "source_quote": "Swallow tablets whole.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.1-crush",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "administration",
+      "statement": "Do not crush, chew, or break tablets.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.1",
+        "source_kind": "paragraph",
+        "source_quote": "Do not crush, chew, or break tablets because this will increase the rate of guanfacine release.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.1-food",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "administration",
+      "statement": "Do not administer with high fat meals.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.1",
+        "source_kind": "paragraph",
+        "source_quote": "Do not administer with high fat meals, due to increased exposure.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.2-admin",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "administration",
+      "statement": "Take INTUNIV orally once daily, either in the morning or evening, at approximately the same time each day.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.2",
+        "source_kind": "paragraph",
+        "source_quote": "Take INTUNIV orally once daily, either in the morning or evening, at approximately the same time each day.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.2-start",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "start_dose",
+      "statement": "Begin at a dose of 1 mg/day.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "Rx dose history"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "dose_range": {
+          "low": {
+            "value": 1.0,
+            "unit": "mg/d"
+          },
+          "high": {
+            "value": 1.0,
+            "unit": "mg/d"
+          }
+        },
+        "weight_bands": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.2",
+        "source_kind": "paragraph",
+        "source_quote": "Begin at a dose of 1 mg/day",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.2-titrate",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "titration_step",
+      "statement": "Adjust in increments of no more than 1 mg/week.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "Rx dose history with dates"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "step": {
+          "direction": "increase",
+          "max_step": {
+            "value": 1.0,
+            "unit": "mg"
+          },
+          "min_interval_days": 7.0
+        },
+        "weight_bands": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.2",
+        "source_kind": "paragraph",
+        "source_quote": "adjust in increments of no more than 1 mg/week.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.2-weight-table",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_target_range",
+      "statement": "Target dose range based on weight.",
+      "strength": "recommended",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "weight"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [
+          {
+            "weight_min_kg": 25.0,
+            "weight_max_kg": 33.9,
+            "dose_range": {
+              "low": {
+                "value": 2.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 3.0,
+                "unit": "mg/d"
+              }
+            }
+          },
+          {
+            "weight_min_kg": 34.0,
+            "weight_max_kg": 41.4,
+            "dose_range": {
+              "low": {
+                "value": 2.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 4.0,
+                "unit": "mg/d"
+              }
+            }
+          },
+          {
+            "weight_min_kg": 41.5,
+            "weight_max_kg": 49.4,
+            "dose_range": {
+              "low": {
+                "value": 3.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 5.0,
+                "unit": "mg/d"
+              }
+            }
+          },
+          {
+            "weight_min_kg": 49.5,
+            "weight_max_kg": 58.4,
+            "dose_range": {
+              "low": {
+                "value": 3.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 6.0,
+                "unit": "mg/d"
+              }
+            }
+          },
+          {
+            "weight_min_kg": 58.5,
+            "weight_max_kg": 91.0,
+            "dose_range": {
+              "low": {
+                "value": 4.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 7.0,
+                "unit": "mg/d"
+              }
+            }
+          },
+          {
+            "weight_min_kg": 91.1,
+            "dose_range": {
+              "low": {
+                "value": 5.0,
+                "unit": "mg/d"
+              },
+              "high": {
+                "value": 7.0,
+                "unit": "mg/d"
+              }
+            }
+          }
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.2",
+        "source_kind": "table_cell",
+        "source_quote": "25 to 33.9 kg | 2 to 3 mg/day",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.3-discontinue-IR",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_conversion",
+      "statement": "Discontinue immediate-release guanfacine treatment when switching to INTUNIV.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "current medication list"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.3",
+        "source_kind": "paragraph",
+        "source_quote": "If switching from immediate-release guanfacine, discontinue that treatment",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.3-no-mg-substitution",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_conversion",
+      "statement": "Do not substitute INTUNIV for immediate-release guanfacine on a milligram-per-milligram basis.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "current medication list"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.3",
+        "source_kind": "paragraph",
+        "source_quote": "Do not substitute for immediate-release guanfacine tablets on a milligram-per-milligram basis, because of differing pharmacokinetic profiles.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.4-target-child",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_target_range",
+      "statement": "The optimal dose range for children (ages 6 to 12 years) is 0.05 to 0.12 mg/kg/day.",
+      "strength": "recommended",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "age",
+        "weight"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "dose_range": {
+          "low": {
+            "value": 0.05,
+            "unit": "mg/kg/d"
+          },
+          "high": {
+            "value": 0.12,
+            "unit": "mg/kg/d"
+          }
+        },
+        "weight_bands": []
+      },
+      "population": {
+        "age_min_years": 6.0,
+        "age_max_years": 12.0,
+        "concurrent_therapy": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.4",
+        "source_kind": "paragraph",
+        "source_quote": "The majority of children and adolescents reach optimal doses in the 0.05 to 0.12 mg/kg/day range.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.4-target-adolescent",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_target_range",
+      "statement": "The optimal dose range for adolescents (ages 13 to 17 years) is 0.05 to 0.12 mg/kg/day.",
+      "strength": "recommended",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "age",
+        "weight"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "dose_range": {
+          "low": {
+            "value": 0.05,
+            "unit": "mg/kg/d"
+          },
+          "high": {
+            "value": 0.12,
+            "unit": "mg/kg/d"
+          }
+        },
+        "weight_bands": []
+      },
+      "population": {
+        "age_min_years": 13.0,
+        "age_max_years": 17.0,
+        "concurrent_therapy": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.4",
+        "source_kind": "paragraph",
+        "source_quote": "The majority of children and adolescents reach optimal doses in the 0.05 to 0.12 mg/kg/day range.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.4-max-child",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_max",
+      "statement": "Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years).",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "age"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "max_dose_per_period": {
+          "dose": {
+            "value": 4.0,
+            "unit": "mg/d"
+          },
+          "period_days": 1.0
+        },
+        "weight_bands": []
+      },
+      "population": {
+        "age_min_years": 6.0,
+        "age_max_years": 12.0,
+        "concurrent_therapy": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.4",
+        "source_kind": "paragraph",
+        "source_quote": "Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.4-max-adolescent",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "dose_max",
+      "statement": "Doses above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years).",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "age"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "max_dose_per_period": {
+          "dose": {
+            "value": 7.0,
+            "unit": "mg/d"
+          },
+          "period_days": 1.0
+        },
+        "weight_bands": []
+      },
+      "population": {
+        "age_min_years": 13.0,
+        "age_max_years": 17.0,
+        "concurrent_therapy": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.4",
+        "source_kind": "paragraph",
+        "source_quote": "and above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.5-counseling",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "counseling",
+      "statement": "Instruct patients or caregivers not to discontinue INTUNIV without consulting their health care provider.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.5",
+        "source_kind": "paragraph",
+        "source_quote": "Patients/caregivers should be instructed not to discontinue INTUNIV without consulting their health care provider.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.5-monitoring",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Monitor blood pressure and pulse when reducing the dose or discontinuing the drug.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "blood pressure",
+            "loinc_code": "8480-6"
+          },
+          {
+            "name": "pulse",
+            "loinc_code": "8867-4"
+          }
+        ],
+        "timing": [
+          "during_dose_reduction",
+          "at_discontinuation"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.5",
+        "source_kind": "paragraph",
+        "source_quote": "Monitor blood pressure and pulse when reducing the dose or discontinuing the drug.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.5-taper",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "taper_required",
+      "statement": "Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "step": {
+          "direction": "decrease",
+          "max_step": {
+            "value": 1.0,
+            "unit": "mg"
+          },
+          "min_interval_days": 3.0,
+          "max_interval_days": 7.0
+        },
+        "weight_bands": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.5",
+        "source_kind": "paragraph",
+        "source_quote": "Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.6-missed-dose-reinitiation",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "missed_dose",
+      "statement": "When reinitiating patients to the previous maintenance dose after two or more missed consecutive doses, consider titration based on patient tolerability.",
+      "strength": "consider",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "Rx dose history with dates"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.6",
+        "source_kind": "paragraph",
+        "source_quote": "When reinitiating patients to the previous maintenance dose after two or more missed consecutive doses, consider titration based on patient tolerability.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inhibitor-start",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When starting INTUNIV while on a strong or moderate CYP3A4 inhibitor, decrease the dosage to half the recommended level.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 0.5
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inhibitor",
+        "examples": [],
+        "scenario": "starting_while_on_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Decrease INTUNIV dosage to half the recommended level.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inhibitor-add",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When adding a strong or moderate CYP3A4 inhibitor to ongoing INTUNIV, decrease the dosage to half the recommended level.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 0.5
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inhibitor",
+        "examples": [],
+        "scenario": "adding_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Decrease INTUNIV dosage to half the recommended level.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inhibitor-stop",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When stopping a strong or moderate CYP3A4 inhibitor while on INTUNIV, increase the dosage to the recommended level.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 1.0
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inhibitor",
+        "examples": [],
+        "scenario": "stopping_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Increase INTUNIV dosage to recommended level.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inducer-start",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When starting INTUNIV while on a strong or moderate CYP3A4 inducer, consider increasing the dosage up to double the recommended level.",
+      "strength": "consider",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 2.0
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inducer",
+        "examples": [],
+        "scenario": "starting_while_on_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Consider increasing INTUNIV dosage up to double the recommended level.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inducer-add",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When adding a strong or moderate CYP3A4 inducer to ongoing INTUNIV, consider increasing the dosage up to double the recommended level over 1 to 2 weeks.",
+      "strength": "consider",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 2.0,
+        "adjustment_window_days": {
+          "low": {
+            "value": 7.0,
+            "unit": "d"
+          },
+          "high": {
+            "value": 14.0,
+            "unit": "d"
+          }
+        }
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inducer",
+        "examples": [],
+        "scenario": "adding_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Consider increasing INTUNIV dosage up to double the recommended level over 1 to 2 weeks.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-2.7-inducer-stop",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "When stopping a strong or moderate CYP3A4 inducer while on INTUNIV, decrease the dosage to the recommended level over 1 to 2 weeks.",
+      "strength": "required",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "concomitant_medications",
+        "rx_dose"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "weight_bands": [],
+        "relative_to_recommended": 1.0,
+        "adjustment_window_days": {
+          "low": {
+            "value": 7.0,
+            "unit": "d"
+          },
+          "high": {
+            "value": 14.0,
+            "unit": "d"
+          }
+        }
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inducer",
+        "examples": [],
+        "scenario": "stopping_modulator"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "2.7",
+        "source_kind": "table_cell",
+        "source_quote": "Decrease INTUNIV dosage to recommended level over 1 to 2 weeks.(see Table 1)",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-3-forms",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "other",
+      "statement": "Guanfacine extended-release is available as 1 mg, 2 mg, 3 mg, and 4 mg extended-release tablets.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "structured",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "3",
+        "source_kind": "paragraph",
+        "source_quote": "1 mg, 2 mg, 3 mg, and 4 mg extended-release tablets",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-4-hypersensitivity",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "contraindication",
+      "statement": "INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV, its inactive ingredients, or other products containing guanfacine.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [
+        {
+          "system": "SNOMED CT",
+          "code": "271807003",
+          "display": "Hypersensitivity reaction",
+          "role": "excludes"
+        }
+      ],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "4",
+        "source_kind": "paragraph",
+        "source_quote": "INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.1-monitor-1",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Measure heart rate and blood pressure prior to initiation of therapy, following dose increases, and periodically while on therapy.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "heart rate",
+        "blood pressure"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "heart rate",
+            "loinc_code": "8867-4"
+          },
+          {
+            "name": "blood pressure",
+            "loinc_code": "8480-6"
+          }
+        ],
+        "timing": [
+          "before_start",
+          "after_each_increase",
+          "periodic"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.1",
+        "source_kind": "paragraph",
+        "source_quote": "Measure heart rate and blood pressure prior to initiation of therapy, following dose increases, and periodically while on therapy.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.1-caution-1",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "caution_population",
+      "statement": "Titrate INTUNIV slowly in patients with a history of hypotension, and those with underlying conditions that may be worsened by hypotension and bradycardia.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "medical history"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.1",
+        "source_kind": "paragraph",
+        "source_quote": "Titrate INTUNIV slowly in patients with a history of hypotension, and those with underlying conditions that may be worsened by hypotension and bradycardia; e.g., heart block, bradycardia, cardiovascular disease, vascular disease, cerebrovascular disease, or chronic renal failure.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.1-counseling-1",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "counseling",
+      "statement": "In patients with a history of syncope or conditions predisposing to syncope, advise patients to avoid becoming dehydrated or overheated.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "medical history"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.1",
+        "source_kind": "paragraph",
+        "source_quote": "In patients who have a history of syncope or may have a condition that predisposes them to syncope, such as hypotension, orthostatic hypotension, bradycardia, or dehydration, advise patients to avoid becoming dehydrated or overheated.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.1-monitor-2",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Monitor blood pressure and heart rate in patients treated concomitantly with antihypertensives or other drugs that can reduce blood pressure or heart rate.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "concomitant medications",
+        "blood pressure",
+        "heart rate"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "blood pressure",
+            "loinc_code": "8480-6"
+          },
+          {
+            "name": "heart rate",
+            "loinc_code": "8867-4"
+          }
+        ],
+        "timing": [
+          "periodic"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.1",
+        "source_kind": "paragraph",
+        "source_quote": "Monitor blood pressure and heart rate, and adjust dosages accordingly in patients treated concomitantly with antihypertensives or other drugs that can reduce blood pressure or heart rate or increase the risk of syncope.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.2-additive-sedation",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "Consider the potential for additive sedative effects when using INTUNIV with other centrally active depressants.",
+      "strength": "consider",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "concurrent medications"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.2",
+        "source_kind": "paragraph",
+        "source_quote": "Before using INTUNIV with other centrally active depressants, consider the potential for additive sedative effects.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.2-counseling-driving",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "counseling",
+      "statement": "Advise patients to avoid operating heavy equipment or driving until they know how they respond to treatment with INTUNIV.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.2",
+        "source_kind": "paragraph",
+        "source_quote": "Caution patients against operating heavy equipment or driving until they know how they respond to treatment with INTUNIV.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.2-counseling-alcohol",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "counseling",
+      "statement": "Advise patients to avoid use with alcohol.",
+      "strength": "required",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.2",
+        "source_kind": "paragraph",
+        "source_quote": "Advise patients to avoid use with alcohol.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.3-titrate-slowly",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "caution_population",
+      "statement": "Titrate INTUNIV slowly in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "cardiac_conduction_status",
+        "concomitant_sympatholytic_drugs"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.3",
+        "source_kind": "paragraph",
+        "source_quote": "Titrate INTUNIV slowly and monitor vital signs frequently in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.3-monitor-vitals",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Monitor vital signs frequently in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "cardiac_conduction_status",
+        "concomitant_sympatholytic_drugs"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "Heart Rate",
+            "loinc_code": "8867-4"
+          },
+          {
+            "name": "Systolic Blood Pressure",
+            "loinc_code": "8480-6"
+          },
+          {
+            "name": "Diastolic Blood Pressure",
+            "loinc_code": "8462-4"
+          }
+        ],
+        "timing": [
+          "periodic"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.3",
+        "source_kind": "paragraph",
+        "source_quote": "Titrate INTUNIV slowly and monitor vital signs frequently in patients with cardiac conduction abnormalities or patients concomitantly treated with other sympatholytic drugs.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.4-taper",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "taper_required",
+      "statement": "Taper the total daily dose of INTUNIV in decrements of no more than 1 mg every 3 to 7 days.",
+      "strength": "recommended",
+      "checker": "code",
+      "data_source": "structured",
+      "data_needed": [
+        "Rx dose history with dates"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "dose": {
+        "step": {
+          "direction": "decrease",
+          "max_step": {
+            "value": 1.0,
+            "unit": "mg"
+          },
+          "min_interval_days": 3.0,
+          "max_interval_days": 7.0
+        },
+        "weight_bands": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.4",
+        "source_kind": "paragraph",
+        "source_quote": "To minimize the risk of rebound hypertension upon discontinuation, the total daily dose of INTUNIV should be tapered in decrements of no more than 1 mg every 3 to 7 days",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-5.4-monitor",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Monitor blood pressure and heart rate when reducing the dose or discontinuing INTUNIV.",
+      "strength": "recommended",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "blood pressure",
+        "heart rate"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "systolic blood pressure",
+            "loinc_code": "8480-6"
+          },
+          {
+            "name": "diastolic blood pressure",
+            "loinc_code": "8462-4"
+          },
+          {
+            "name": "heart rate",
+            "loinc_code": "8867-4"
+          }
+        ],
+        "timing": [
+          "during_dose_reduction",
+          "at_discontinuation"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "5.4",
+        "source_kind": "paragraph",
+        "source_quote": "Blood pressure and heart rate should be monitored when reducing the dose or discontinuing INTUNIV.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-7-CYP3A4-inhibitor",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "Consider dose reduction when co-administering with strong or moderate CYP3A4 inhibitors.",
+      "strength": "consider",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inhibitor",
+        "examples": [],
+        "scenario": "any"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "7",
+        "source_kind": "table_cell",
+        "source_quote": "Consider dose reduction [see Dosage and administration (2.7)]",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-7-CYP3A4-inducer",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "drug_interaction",
+      "statement": "Consider dose increase when co-administering with strong or moderate CYP3A4 inducers.",
+      "strength": "consider",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "interaction": {
+        "mechanism_class": "strong or moderate CYP3A4 inducer",
+        "examples": [],
+        "scenario": "any"
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "7",
+        "source_kind": "table_cell",
+        "source_quote": "Consider dose increase [see Dosage and administration (2.7)]",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.1-registry",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "counseling",
+      "statement": "Healthcare providers are encouraged to register patients exposed to Intuniv during pregnancy in the National Pregnancy Registry for ADHD Medications.",
+      "strength": "recommended",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "pregnancy status"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.1",
+        "source_kind": "paragraph",
+        "source_quote": "Healthcare providers are encouraged to register patients by calling the National Pregnancy Registry for ADHD Medications at 1-866-961-2388.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.2-monitor-infant",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "required_monitoring",
+      "statement": "Monitor breastfeeding infants exposed to guanfacine through breastmilk for symptoms of hypotension and bradycardia such as sedation, lethargy, and poor feeding.",
+      "strength": "required",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "breastfeeding status",
+        "infant symptoms"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "monitoring": {
+        "measurements": [
+          {
+            "name": "sedation",
+            "loinc_code": "LA10123-8"
+          },
+          {
+            "name": "lethargy",
+            "loinc_code": "LA10124-6"
+          },
+          {
+            "name": "poor feeding",
+            "loinc_code": "LA10125-3"
+          }
+        ],
+        "timing": [
+          "periodic"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.2",
+        "source_kind": "paragraph",
+        "source_quote": "Monitor breastfeeding infants exposed to guanfacine through breastmilk for sedation, lethargy, and poor feeding.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.4-min-age",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "min_age",
+      "statement": "Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.",
+      "strength": "not_established",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [
+        "age"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "population": {
+        "age_min_years": 6.0,
+        "concurrent_therapy": []
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.4",
+        "source_kind": "paragraph",
+        "source_quote": "Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.5-geriatric-not-established",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "caution_population",
+      "statement": "The safety and efficacy of INTUNIV in geriatric patients have not been established.",
+      "strength": "not_established",
+      "checker": "llm",
+      "data_source": "notes",
+      "data_needed": [],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.5",
+        "source_kind": "paragraph",
+        "source_quote": "The safety and efficacy of INTUNIV in geriatric patients have not been established.",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.6-renal-reduction",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "organ_impairment_adjustment",
+      "statement": "Consider reducing the dosage in patients with significant renal impairment.",
+      "strength": "consider",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "renal function status"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.6",
+        "source_kind": "paragraph",
+        "source_quote": "It may be necessary to reduce the dosage in patients with significant impairment of renal function [see Clinical Pharmacology (12.3)].",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    },
+    {
+      "rule_id": "GUAN-8.7-hepatic-reduction",
+      "drug_name": "guanfacine ER (Intuniv)",
+      "rule_type": "organ_impairment_adjustment",
+      "statement": "Reduce the dosage in patients with significant impairment of hepatic function.",
+      "strength": "consider",
+      "checker": "clinician",
+      "data_source": "notes",
+      "data_needed": [
+        "hepatic function status"
+      ],
+      "rxnorm": {
+        "ingredient_rxcui": "40114",
+        "ingredient_name": "guanfacine",
+        "product_rxcuis": [
+          "862006",
+          "862013",
+          "862019",
+          "862025",
+          "862010",
+          "862015",
+          "862021",
+          "862027"
+        ]
+      },
+      "conditions": [],
+      "provenance": {
+        "set_id": "b972af81-3a37-40be-9fe1-3ddf59852528",
+        "label_version": "44",
+        "label_effective_date": "2025-06-23",
+        "label_subsection": "8.7",
+        "source_kind": "paragraph",
+        "source_quote": "It may be necessary to reduce the dosage in patients with significant impairment of hepatic function [see Clinical Pharmacology (12.3)].",
+        "quote_verified": true
+      },
+      "verify_notes": []
+    }
+  ],
+  "validation_attempts": {
+    "1": 1,
+    "2.1": 1,
+    "2.2": 1,
+    "2.3": 1,
+    "2.4": 1,
+    "2.5": 1,
+    "2.6": 1,
+    "2.7": 1,
+    "3": 1,
+    "4": 1,
+    "5.1": 1,
+    "5.2": 1,
+    "5.3": 1,
+    "5.4": 1,
+    "7": 1,
+    "8.1": 1,
+    "8.2": 1,
+    "8.4": 1,
+    "8.5": 1,
+    "8.6": 1,
+    "8.7": 1
+  },
+  "failed_sections": [],
+  "model": "google-aistudio/gemini-3.1-flash-lite",
+  "label": {
+    "setid": "b972af81-3a37-40be-9fe1-3ddf59852528",
+    "product": "Intuniv",
+    "effective_time": "20250623",
+    "version": "44",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b972af81-3a37-40be-9fe1-3ddf59852528"
+  },
+  "sections_used": [
+    "1 1 INDICATIONS AND USAGE",
+    "2.1 2.1 General Instruction for Use",
+    "2.2 2.2 Dose Selection",
+    "2.3 2.3 Switching from Immediate-Release Guanfacine to INTUNIV",
+    "2.4 2.4 Maintenance Treatment",
+    "2.5 2.5 Discontinuation of Treatment",
+    "2.6 2.6 Missed Doses",
+    "2.7 2.7 Dosage Adjustment with Concomitant Use of Strong and Moderate CYP3A4 Inhibitors or Inducers",
+    "3 3 DOSAGE FORMS AND STRENGTHS",
+    "4 4 CONTRAINDICATIONS",
+    "5.1 5.1 Hypotension, Bradycardia, and Syncope",
+    "5.2 5.2 Sedation and Somnolence",
+    "5.3 5.3 Cardiac Conduction Abnormalities",
+    "5.4 5.4 Rebound Hypertension",
+    "7 7 DRUG INTERACTIONS",
+    "8.1 8.1 Pregnancy",
+    "8.2 8.2 Lactation",
+    "8.4 8.4 Pediatric Use",
+    "8.5 8.5 Geriatric Use",
+    "8.6 8.6 Renal Impairment",
+    "8.7 8.7 Hepatic Impairment"
+  ],
+  "run": {
+    "mode": "per_section",
+    "schema": "v2",
+    "calls": 21,
+    "input_tokens": 72491,
+    "output_tokens": 14688,
+    "thinking_tokens": 0,
+    "price_per_1M": [
+      0.25,
+      1.5
+    ],
+    "cost_usd": 0.04015475
+  }
+}

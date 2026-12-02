@@ -378,6 +378,12 @@ titration/taper (max_step + min/max_interval_days), dose.weight_bands for weight
 dose.relative_to_recommended for half/double, interaction.scenario, monitoring with LOINC
 (SBP 8480-6, DBP 8462-4, HR 8867-4, weight 29463-7, height 8302-2), strength
 ("Do not"/imperative=required, should=recommended, consider=consider, not evaluated/studied/established=not_established).
+rule_type guide: dose_target_range = recommended range (mg/kg/d or weight table); missed_dose = what to do after
+missed doses; dose_conversion = switching from another formulation; counseling = tell/advise/instruct the patient or
+caregiver; administration = how to take it (food, swallow whole, time of day); caution_population = extra care for
+at-risk patients (e.g. titrate slowly, monitor more often in a named group); organ_impairment_adjustment = dose change
+for renal/hepatic impairment; indication = approved use (diagnosis, ages). Use other only if nothing fits.
+If one sentence contains several instructions (e.g. "taper X; monitor BP"), emit a separate rule for each.
 Leave codes you cannot read in the text empty. rule_id: "{prefix}-{number}-<slug>"."""
 
 

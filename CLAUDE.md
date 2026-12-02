@@ -21,8 +21,8 @@ Coco only uses public labels + the synthetic dataset. Real notes (PHI) must use 
 - `spl_sections.py` — SPL XML → subsection chunks. `llm_client.py` — Hopscotch (OpenAI-compatible) adapter.
 - `rules_schema.py` — new grounded schema v2 (RxNorm, FHIR-style dose fields w/ UCUM, LOINC, SNOMED,
   label subsection + exact quote, `strength` = required/recommended/consider/not_established). Contract with Yannick.
-- `build_gold.py` → `gold/guanfacine_er_gold_v2.json` — 25 atomic gold rules (17 core = original 10-row table
-  split; 8 proposed). All quotes verbatim from Intuniv SPL v44 (effectiveTime 2025-06-23), see
+- `build_gold.py` → `gold/guanfacine_er_gold_v2.json` — 17 gold rules (original 10-row table split). Agreed with
+  Yannick 2026-12-01: report against 17 only; `--with-proposed` gives the old 25. All quotes verbatim from Intuniv SPL v44 (effectiveTime 2025-06-23), see
   `data/intuniv_v44_sections.md`.
 - `score_rules.py` — recall / precision / quote failures / per-rule table + `*.misses.csv` (Task 3).
 - `view_rules.py` — renders any rules JSON as a filterable HTML page (`--gold` adds closest-gold column).
@@ -41,6 +41,12 @@ Coco only uses public labels + the synthetic dataset. Real notes (PHI) must use 
   $0.0386**. NOT YET SCORED. Expected mix: real new rules (recall↑) + duplicates across repeated label
   sections (2.5/5.4 taper, 2.2/2.4 dose ceilings, 2.7/7 CYP3A4) + non-rules (e.g. §8.1 pregnancy) (precision↓).
   Likely next step to propose: a cross-section dedup/merge step.
+- 2026-11-12 updates: gold now = 17 core only (`build_gold.py --with-proposed` restores 25). Hand review of the
+  46 in `runs/v1_persec_audit.md` (16/17 found, 6 dups, 17/46 typed other). Added 4 v2 types (administration,
+  caution_population, organ_impairment_adjustment, indication) + type guide/compound-split in V2_EXTRA.
+  `runs/v2_persec.json` (per-section, v2, Hopscotch): 46 rules, 46 quotes ok, $0.040; other 17→1; mg/kg target
+  now extracted (§2.4, scorer misses it); adjunctive >4 mg rule now MISSED; "not evaluated" max doses still
+  strength=required; 4 dups (2.5/5.4, 2.7/7).
 
 ## Corrections made during the chat (don't repeat these mistakes)
 - Coco's/Yannick's script already skips Highlights `<excerpt>` blocks — no Highlights-duplication bug.

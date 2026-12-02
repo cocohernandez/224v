@@ -12,13 +12,13 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wrap;font-size:12px;margin:4px 0 0}
 </style></head><body>
 <h1>intuniv_rules.json</h1><div class="sub">guanfacine ER · label v44 · types: dose_max 2, drug_interaction 2, min_age 1, start_dose 1, titration_step 1, taper_required 1, contraindication 1</div>
-<div class="stats"><span class="stat"><b>9</b> rules</span><span class="stat"><b>9</b> quotes verified</span><span class="stat">code: 8</span><span class="stat">llm: 1</span></div>
+<div class="stats"><span class="stat"><b>9</b> rules</span><span class="stat"><b>9</b> quotes verified</span><span class="stat">code: 8</span><span class="stat">llm: 1</span><span class="stat">8 look like a gold rule</span></div>
 <div class="bar"><input id="q" placeholder="Search text…" size="30">
 <select id="fs"><option value="">All sections</option><option>Contraindications</option><option>Dosage and Administration</option><option>Pediatric Use</option></select>
 <select id="ft"><option value="">All types</option><option>contraindication</option><option>dose_max</option><option>drug_interaction</option><option>min_age</option><option>start_dose</option><option>taper_required</option><option>titration_step</option></select>
 <select id="fc"><option value="">All checkers</option><option>code</option><option>llm</option><option>clinician</option></select>
 <span id="n" class="stat"></span></div>
-<table><thead><tr><th>#</th><th>§</th><th>Type</th><th>What the rule says</th><th>Exact label quote</th><th>Checker</th></tr></thead>
+<table><thead><tr><th>#</th><th>§</th><th>Type</th><th>What the rule says</th><th>Exact label quote</th><th>Checker</th><th>Closest gold rule</th></tr></thead>
 <tbody id="tb"><tr data-s="Pediatric Use" data-t="min_age" data-c="code"><td>1</td><td>Pediatric Use</td><td><span class="tag">min_age</span></td><td>Safety and efficacy have not been established in pediatric patients less than 6 years of age.<br><small>min_age_6</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;age&quot;,
@@ -29,14 +29,14 @@ details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wr
  &quot;population&quot;: {
   &quot;age_min&quot;: 6.0
  }
-}</pre></details></td><td class="q">“Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="start_dose" data-c="code"><td>2</td><td>Dosage and Administration</td><td><span class="tag">start_dose</span></td><td>Begin treatment at a dose of 1 mg/day.<br><small>start_dose_1mg</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“Safety and efficacy of INTUNIV in pediatric patients less than 6 years of age have not been established.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">— not in gold</td></tr><tr data-s="Dosage and Administration" data-t="start_dose" data-c="code"><td>2</td><td>Dosage and Administration</td><td><span class="tag">start_dose</span></td><td>Begin treatment at a dose of 1 mg/day.<br><small>start_dose_1mg</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;daily_dose&quot;,
   &quot;operator&quot;: &quot;==&quot;,
   &quot;value&quot;: 1.0,
   &quot;unit&quot;: &quot;mg/day&quot;
  }
-}</pre></details></td><td class="q">“Begin at a dose of 1 mg/day, and adjust in increments of no more than 1 mg/week.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="titration_step" data-c="code"><td>3</td><td>Dosage and Administration</td><td><span class="tag">titration_step</span></td><td>Adjust dose in increments of no more than 1 mg per week.<br><small>titration_step_1mg</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“Begin at a dose of 1 mg/day, and adjust in increments of no more than 1 mg/week.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.2-start<br>sim 0.608</td></tr><tr data-s="Dosage and Administration" data-t="titration_step" data-c="code"><td>3</td><td>Dosage and Administration</td><td><span class="tag">titration_step</span></td><td>Adjust dose in increments of no more than 1 mg per week.<br><small>titration_step_1mg</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;dose_increase&quot;,
   &quot;operator&quot;: &quot;&lt;=&quot;,
@@ -44,7 +44,7 @@ details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wr
   &quot;unit&quot;: &quot;mg&quot;,
   &quot;interval_days&quot;: 7.0
  }
-}</pre></details></td><td class="q">“adjust in increments of no more than 1 mg/week.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="dose_max" data-c="code"><td>4</td><td>Dosage and Administration</td><td><span class="tag">dose_max</span></td><td>Doses above 4 mg/day have not been evaluated in children ages 6 to 12 years.<br><small>max_dose_children</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“adjust in increments of no more than 1 mg/week.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.2-titration<br>sim 0.733</td></tr><tr data-s="Dosage and Administration" data-t="dose_max" data-c="code"><td>4</td><td>Dosage and Administration</td><td><span class="tag">dose_max</span></td><td>Doses above 4 mg/day have not been evaluated in children ages 6 to 12 years.<br><small>max_dose_children</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;daily_dose&quot;,
   &quot;operator&quot;: &quot;&lt;=&quot;,
@@ -55,7 +55,7 @@ details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wr
   &quot;age_min&quot;: 6.0,
   &quot;age_max&quot;: 12.0
  }
-}</pre></details></td><td class="q">“Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="dose_max" data-c="code"><td>5</td><td>Dosage and Administration</td><td><span class="tag">dose_max</span></td><td>Doses above 7 mg/day have not been evaluated in adolescents ages 13 to 17 years.<br><small>max_dose_adolescents</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“Doses above 4 mg/day have not been evaluated in children (ages 6 to 12 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.4-max-child<br>sim 0.796</td></tr><tr data-s="Dosage and Administration" data-t="dose_max" data-c="code"><td>5</td><td>Dosage and Administration</td><td><span class="tag">dose_max</span></td><td>Doses above 7 mg/day have not been evaluated in adolescents ages 13 to 17 years.<br><small>max_dose_adolescents</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;daily_dose&quot;,
   &quot;operator&quot;: &quot;&lt;=&quot;,
@@ -66,7 +66,7 @@ details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wr
   &quot;age_min&quot;: 13.0,
   &quot;age_max&quot;: 17.0
  }
-}</pre></details></td><td class="q">“doses above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="taper_required" data-c="code"><td>6</td><td>Dosage and Administration</td><td><span class="tag">taper_required</span></td><td>Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.<br><small>taper_required_rebound</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“doses above 7 mg/day have not been evaluated in adolescents (ages 13 to 17 years)”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.4-max-adolescent<br>sim 0.8</td></tr><tr data-s="Dosage and Administration" data-t="taper_required" data-c="code"><td>6</td><td>Dosage and Administration</td><td><span class="tag">taper_required</span></td><td>Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.<br><small>taper_required_rebound</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;quantity&quot;: &quot;dose_decrease&quot;,
   &quot;operator&quot;: &quot;&lt;=&quot;,
@@ -74,28 +74,28 @@ details summary{cursor:pointer;color:#555;font-size:12px} pre{white-space:pre-wr
   &quot;unit&quot;: &quot;mg&quot;,
   &quot;interval_days&quot;: 3.0
  }
-}</pre></details></td><td class="q">“Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Contraindications" data-t="contraindication" data-c="llm"><td>7</td><td>Contraindications</td><td><span class="tag">contraindication</span></td><td>Contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.<br><small>contraindication_hypersensitivity</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“Taper the daily dose in decrements of no more than 1 mg every 3 to 7 days to minimize the risk of rebound hypertension.”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.5-taper<br>sim 0.687</td></tr><tr data-s="Contraindications" data-t="contraindication" data-c="llm"><td>7</td><td>Contraindications</td><td><span class="tag">contraindication</span></td><td>Contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.<br><small>contraindication_hypersensitivity</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;items&quot;: [
    &quot;hypersensitivity to guanfacine&quot;,
    &quot;hypersensitivity to inactive ingredients&quot;
   ]
  }
-}</pre></details></td><td class="q">“INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td></tr><tr data-s="Dosage and Administration" data-t="drug_interaction" data-c="code"><td>8</td><td>Dosage and Administration</td><td><span class="tag">drug_interaction</span></td><td>Decrease INTUNIV dosage to half the recommended level when using strong and moderate CYP3A4 inhibitors.<br><small>interaction_cyp3a4_inhibitor</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“INTUNIV is contraindicated in patients with a history of a hypersensitivity reaction to INTUNIV or its inactive ingredients, or other products containing guanfacine.”<br><span class="ok">✓ quote found</span></td><td><span class="tag llm">llm</span></td><td class="gold">GUAN-4-hypersensitivity<br>sim 0.78</td></tr><tr data-s="Dosage and Administration" data-t="drug_interaction" data-c="code"><td>8</td><td>Dosage and Administration</td><td><span class="tag">drug_interaction</span></td><td>Decrease INTUNIV dosage to half the recommended level when using strong and moderate CYP3A4 inhibitors.<br><small>interaction_cyp3a4_inhibitor</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;items&quot;: [
    &quot;strong CYP3A4 inhibitors&quot;,
    &quot;moderate CYP3A4 inhibitors&quot;
   ]
  }
-}</pre></details></td><td class="q">“Decrease INTUNIV dosage to half the recommended level. (see Table 1 )”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr><tr data-s="Dosage and Administration" data-t="drug_interaction" data-c="code"><td>9</td><td>Dosage and Administration</td><td><span class="tag">drug_interaction</span></td><td>Consider increasing INTUNIV dosage up to double the recommended level when using strong and moderate CYP3A4 inducers.<br><small>interaction_cyp3a4_inducer</small><details><summary>values</summary><pre>{
+}</pre></details></td><td class="q">“Decrease INTUNIV dosage to half the recommended level. (see Table 1 )”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-inhib-add<br>sim 0.653</td></tr><tr data-s="Dosage and Administration" data-t="drug_interaction" data-c="code"><td>9</td><td>Dosage and Administration</td><td><span class="tag">drug_interaction</span></td><td>Consider increasing INTUNIV dosage up to double the recommended level when using strong and moderate CYP3A4 inducers.<br><small>interaction_cyp3a4_inducer</small><details><summary>values</summary><pre>{
  &quot;parameters&quot;: {
   &quot;items&quot;: [
    &quot;strong CYP3A4 inducers&quot;,
    &quot;moderate CYP3A4 inducers&quot;
   ]
  }
-}</pre></details></td><td class="q">“Consider increasing INTUNIV dosage up to double the recommended level. (see Table 1 )”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td></tr></tbody></table>
+}</pre></details></td><td class="q">“Consider increasing INTUNIV dosage up to double the recommended level. (see Table 1 )”<br><span class="ok">✓ quote found</span></td><td><span class="tag code">code</span></td><td class="gold">GUAN-2.7-induc-start<br>sim 0.657</td></tr></tbody></table>
 <script>
 const f=()=>{const q=document.getElementById('q').value.toLowerCase(),s=fs.value,t=ft.value,c=fc.value;let n=0;
 for(const tr of document.querySelectorAll('#tb tr')){const ok=(!q||tr.innerText.toLowerCase().includes(q))&&(!s||tr.dataset.s===s)&&(!t||tr.dataset.t===t)&&(!c||tr.dataset.c===c);

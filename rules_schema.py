@@ -45,6 +45,10 @@ class RuleType(str, Enum):
     contraindication = "contraindication"
     min_age = "min_age"                      # age below which safety/efficacy not established
     counseling = "counseling"                # instruct patient/caregiver
+    administration = "administration"        # how to take it: food, swallow whole, time of day
+    caution_population = "caution_population"  # extra care in at-risk patients (e.g. titrate slowly)
+    organ_impairment_adjustment = "organ_impairment_adjustment"  # dose change for kidney/liver impairment
+    indication = "indication"                # what the drug is approved for (diagnosis, ages)
     other = "other"
 
 

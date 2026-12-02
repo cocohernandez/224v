@@ -1,32 +1,25 @@
 {
+  "reviewed_by": "Coco + Claude (hand review, 2026-12-01)",
   "gold": {
     "GUAN-2.2-start": {
       "status": "matched",
-      "extracted_id": "start_dose_1mg",
-      "sim": 0.608
+      "extracted_id": "start_dose_1mg"
     },
     "GUAN-2.2-titration": {
       "status": "matched",
-      "extracted_id": "titration_step_1mg",
-      "sim": 0.733
+      "extracted_id": "titration_step_1mg"
     },
     "GUAN-2.2-target": {
       "status": "missed",
       "extracted_id": null
     },
-    "GUAN-2.2-table1": {
-      "status": "missed",
-      "extracted_id": null
-    },
     "GUAN-2.4-max-child": {
       "status": "matched",
-      "extracted_id": "max_dose_children",
-      "sim": 0.796
+      "extracted_id": "max_dose_children"
     },
     "GUAN-2.4-max-adolescent": {
       "status": "matched",
-      "extracted_id": "max_dose_adolescents",
-      "sim": 0.8
+      "extracted_id": "max_dose_adolescents"
     },
     "GUAN-2.2-max-adjunctive": {
       "status": "missed",
@@ -42,14 +35,9 @@
     },
     "GUAN-2.5-taper": {
       "status": "matched",
-      "extracted_id": "taper_required_rebound",
-      "sim": 0.687
+      "extracted_id": "taper_required_rebound"
     },
     "GUAN-2.5-taper-monitor": {
-      "status": "missed",
-      "extracted_id": null
-    },
-    "GUAN-2.5-counsel": {
       "status": "missed",
       "extracted_id": null
     },
@@ -63,23 +51,13 @@
     },
     "GUAN-2.7-inhib-add": {
       "status": "matched",
-      "extracted_id": "interaction_cyp3a4_inhibitor",
-      "sim": 0.653
-    },
-    "GUAN-2.7-inhib-stop": {
-      "status": "missed",
-      "extracted_id": null
+      "extracted_id": "interaction_cyp3a4_inhibitor"
     },
     "GUAN-2.7-induc-start": {
       "status": "matched",
-      "extracted_id": "interaction_cyp3a4_inducer",
-      "sim": 0.657
+      "extracted_id": "interaction_cyp3a4_inducer"
     },
     "GUAN-2.7-induc-add": {
-      "status": "missed",
-      "extracted_id": null
-    },
-    "GUAN-2.7-induc-stop": {
       "status": "missed",
       "extracted_id": null
     },
@@ -87,65 +65,56 @@
       "status": "missed",
       "extracted_id": null
     },
-    "GUAN-5.1-antihypertensive": {
-      "status": "missed",
-      "extracted_id": null
-    },
-    "GUAN-5.4-abrupt-followup": {
-      "status": "missed",
-      "extracted_id": null
-    },
     "GUAN-4-hypersensitivity": {
       "status": "matched",
-      "extracted_id": "contraindication_hypersensitivity",
-      "sim": 0.78
-    },
-    "GUAN-8.4-min-age": {
-      "status": "matched",
-      "extracted_id": "min_age_6",
-      "sim": 0.78
-    },
-    "GUAN-1-indication": {
-      "status": "missed",
-      "extracted_id": null
+      "extracted_id": "contraindication_hypersensitivity"
     }
   },
   "extracted": {
     "min_age_6": {
-      "status": "matched",
-      "gold_id": "GUAN-8.4-min-age"
+      "status": "valid_not_in_gold",
+      "gold_id": null,
+      "category": "extra"
     },
     "start_dose_1mg": {
       "status": "matched",
-      "gold_id": "GUAN-2.2-start"
+      "gold_id": "GUAN-2.2-start",
+      "category": "gold"
     },
     "titration_step_1mg": {
       "status": "matched",
-      "gold_id": "GUAN-2.2-titration"
+      "gold_id": "GUAN-2.2-titration",
+      "category": "gold"
     },
     "max_dose_children": {
       "status": "matched",
-      "gold_id": "GUAN-2.4-max-child"
+      "gold_id": "GUAN-2.4-max-child",
+      "category": "gold"
     },
     "max_dose_adolescents": {
       "status": "matched",
-      "gold_id": "GUAN-2.4-max-adolescent"
+      "gold_id": "GUAN-2.4-max-adolescent",
+      "category": "gold"
     },
     "taper_required_rebound": {
       "status": "matched",
-      "gold_id": "GUAN-2.5-taper"
+      "gold_id": "GUAN-2.5-taper",
+      "category": "gold"
     },
     "contraindication_hypersensitivity": {
       "status": "matched",
-      "gold_id": "GUAN-4-hypersensitivity"
+      "gold_id": "GUAN-4-hypersensitivity",
+      "category": "gold"
     },
     "interaction_cyp3a4_inhibitor": {
       "status": "matched",
-      "gold_id": "GUAN-2.7-inhib-add"
+      "gold_id": "GUAN-2.7-inhib-add",
+      "category": "gold"
     },
     "interaction_cyp3a4_inducer": {
       "status": "matched",
-      "gold_id": "GUAN-2.7-induc-start"
+      "gold_id": "GUAN-2.7-induc-start",
+      "category": "gold"
     }
   }
 }
