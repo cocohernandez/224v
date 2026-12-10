@@ -94,7 +94,7 @@ Verdicts per rule per visit: `concordant` / `deviation` / `not_applicable` / `ne
 .venv/bin/streamlit run demo_app.py        # http://localhost:8501
 ```
 
-Tabs: Abstract → 1 FDA label → 2 Chunking → 3 Chunk → rules → 4 Score vs gold → 5 Duplicates → 6 Verdict.
+Tabs: Abstract → 1 FDA label → 2 Chunking → 3 Chunk → rules → 4 Score vs gold → 5 Duplicates → 6 Full pipeline.
 Everything loads from saved results (`runs/`, `demo_cache/`), so no API key is needed to click through.
 The two "run live" buttons call Gemini via Hopscotch (`.env`): rule extraction (≈$0.04) and one **synthetic** patient.
 Tab 6 runs `concordance_pipeline.py` on synthetic Intuniv patients 1, 2, 9 with `demo_clients.HopscotchNotesClient`

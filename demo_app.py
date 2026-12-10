@@ -195,7 +195,7 @@ st.markdown('<div class="banner"><h1>From Label to Verdict: An Agentic, SMT-Veri
             '<p>Yannick Mofor, Coco Hernandez · CS 224V · Stanford Department of Computer Science</p>'
             '</div><div class="band"></div>', unsafe_allow_html=True)
 t0, t1, t2, t3, t4, t5, t6 = st.tabs(["Abstract", "1. FDA label", "2. Chunking", "3. Chunk → rules",
-                                      "4. Score vs gold", "5. Duplicates", "6. Verdict"])
+                                      "4. Score vs gold", "5. Duplicates", "6. Full pipeline"])
 
 # ---------------------------------------------------------- abstract
 with t0:
@@ -229,7 +229,7 @@ with t0:
             "3. **Chunk → rules:** what each chunk turned into\n"
             "4. **Score vs gold:** the 17-rule checklist\n"
             "5. **Duplicates:** why chunking repeats rules\n"
-            "6. **Verdict:** checking a synthetic patient against the rules")
+            "6. **Full pipeline:** one synthetic patient, from prescription to verdicts")
 
 # ---------------------------------------------------------- 1. label
 with t1:
@@ -370,54 +370,200 @@ with t5:
                             unsafe_allow_html=True)
         st.divider()
 
-# ---------------------------------------------------------- 6. verdict
+# ---------------------------------------------------------- 6. full pipeline on one synthetic patient
 VERDICT_LABELS = [("deviation", "Deviation"), ("needs_clinician", "Needs clinician"), ("concordant", "Concordant"),
                   ("insufficient_information", "Not enough info"), ("not_applicable", "Not applicable")]
+VERDICT_COLORS = {"deviation": CARDINAL, "needs_clinician": "#e98300", "concordant": "#175e54",
+                  "insufficient_information": "#7f7776", "not_applicable": "#b7b1aa"}
+GOLD_MATCHED = {rid for rid, e in json.loads((ROOT / f"runs/{FINAL}.matches.json").read_text())["extracted"].items()
+                if e["category"] == "gold" and e.get("status") == "matched"}   # the 16 rules that match the gold set
+STEPS = ["① Prescription", "② FDA label", "③ Rules", "④ Notes → timeline", "⑤ Verdicts"]
+
+
+def mark_quotes(text: str, quotes: list[str]) -> str:
+    """Note text as HTML with the given quotes highlighted in cardinal."""
+    spans = sorted((m.start(), m.end()) for q in quotes if (pat := _pattern(q)) and (m := pat.search(text)))
+    out, pos = [], 0
+    for a, b in spans:
+        if a < pos:
+            continue
+        out += [html.escape(text[pos:a]), f'<mark style="background:{CARDINAL}">{html.escape(text[a:b])}</mark>']
+        pos = b
+    out.append(html.escape(text[pos:]))
+    return f'<div class="chunk" style="max-height:420px;overflow-y:auto">{"".join(out)}</div>'
+
+
+def _start_run():
+    st.session_state.animate = True
+    st.session_state.step = STEPS[-1]
+
+
+def _go(delta: int):
+    st.session_state.step = STEPS[min(max(STEPS.index(st.session_state.step) + delta, 0), len(STEPS) - 1)]
+
+
 with t6:
-    st.subheader("Verdict: checking a patient against the rules")
-    st.markdown("The final rules feed the verdict step (VERDICT-style). An LLM reads the patient's notes into a "
-                "medication and vitals timeline; **Z3** checks every rule that has numbers, and an LLM judges the rest. "
-                "Each verdict cites the facts and notes behind it. Shown on **synthetic** Intuniv patients (no PHI); "
-                "real notes run only through SecureGPT.")
-    pid = st.radio("Synthetic patient", ["1", "2", "9"], horizontal=True)
+    st.subheader("Full pipeline on a synthetic patient")
+    top = st.columns([3, 2])
+    pid = top[0].radio("Synthetic patient", ["1", "2", "9"], horizontal=True)
+    top[1].caption("Synthetic Intuniv patients only (no PHI). Real notes run only through SecureGPT.")
     res_path = CACHE / f"patient{pid}_result.json"
-    if st.button("Re-run this patient live (Gemini via Hopscotch, synthetic data only)"):
-        with st.spinner("Reading notes, building timeline, checking rules…"):
-            import concordance_pipeline as cp
-            from demo_clients import HopscotchNotesClient, SYNTHETIC_PATH
-            cp.SecureGPT = HopscotchNotesClient          # synthetic data only; real notes must use SecureGPT
-            cp.CACHE_DIR = CACHE
-            adapted = CACHE / "v2_rules_adapted.json"
-            v2 = json.loads((ROOT / "runs/v2_persec.json").read_text())
-            adapted.write_text(json.dumps({"rules": [cp.adapt_rule(r) for r in v2["rules"]], "label": v2.get("label", {})}))
-            res = cp.run_patient(cp.load_notes(ROOT / SYNTHETIC_PATH), pid, use_cache=False,
-                                 rules_override=str(adapted))
-            res_path.write_text(json.dumps(res))
     if not res_path.exists():
-        st.warning("No saved result for this patient yet; press the button above.")
+        st.warning("No saved result for this patient yet.")
+        st.stop()
+    res = json.loads(res_path.read_text())
+    med, lab = res["index_medication"], res["index_medication"]["label"]
+    notes = {int(k): v for k, v in (res.get("notes") or {}).items() if v}
+    verdicts = [v for v in res["verdicts"] if v["rule_id"] in GOLD_MATCHED]
+    by_rule = {v["rule_id"]: v for v in verdicts}
+    rules16 = [r for r in final_rules if r["id"] in GOLD_MATCHED]
+
+    n_z3 = sum(v["source"] == "solver" for v in verdicts)
+    counts = {key: sum(v["verdict"] == key for v in verdicts) for key, _ in VERDICT_LABELS}
+    st.button(f"▶ Run patient {pid}", type="primary", on_click=_start_run)
+    if st.session_state.pop("animate", False):
+        import time
+        stages = [f"Prescription → **{med['concept_name']}**",
+                  f"FDA label → **{lab['product']}**, version {lab['version']}",
+                  f"Rules → **{len(rules16)} gold-set rules** loaded",
+                  f"Notes → **{len(res['timeline'])} visits** read into a timeline",
+                  f"Verdicts → Z3 checked **{n_z3}**, LLM judged **{len(verdicts) - n_z3}**"]
+        with st.status(f"Running patient {pid}…", expanded=True) as box:
+            for line in stages:
+                time.sleep(0.9)
+                st.markdown("✓ " + line)
+            box.update(label=f"Patient {pid}: {counts['deviation']} deviation(s), {counts['concordant']} concordant, "
+                             f"{counts['insufficient_information']} not enough info, "
+                             f"{counts['not_applicable']} not applicable", state="complete", expanded=False)
+
+    st.session_state.setdefault("step", STEPS[0])
+    step = st.segmented_control("Step", STEPS, key="step", label_visibility="collapsed") or STEPS[0]
+    st.divider()
+
+    if step == STEPS[0]:
+        st.markdown("#### ① Structured EHR → which drug?")
+        st.markdown("The drug comes from the **structured prescription record**, not the notes. "
+                    "Its RxNorm code tells us the patient is on:")
+        st.markdown(f'<div class="card" style="border-color:{CARDINAL}"><b>{html.escape(med["concept_name"])}</b>'
+                    f'<br><small>ingredient: {med["ingredient"]} (RxNorm 40114) · formulation: {med["formulation"]}'
+                    f'</small></div>', unsafe_allow_html=True)
+
+    elif step == STEPS[1]:
+        st.markdown("#### ② Drug → its FDA label")
+        d = lab["effective_time"]
+        c1, c2 = st.columns([2, 3])
+        with c1:
+            st.markdown(f"The RxNorm code picks the label: **{lab['product']}** on DailyMed.")
+            st.metric("Label version", lab["version"])
+            st.metric("Effective date", f"{d[:4]}-{d[4:6]}-{d[6:]}")
+            st.link_button("Open on DailyMed", lab["url"])
+        if DAILYMED_SHOT.exists():
+            c2.image(str(DAILYMED_SHOT), use_container_width=True)
+
+    elif step == STEPS[2]:
+        st.markdown(f"#### ③ Label → {len(rules16)} rules")
+        st.markdown("Extracted once per drug (chunked + schema). We use the **16 rules that match the gold set**. "
+                    "**Click a rule** to see where it came from.")
+        rt = pd.DataFrame([{"section": r["chunk"], "rule": r["statement"], "type": r["type"],
+                            "checked by": r["checker"], "numbers": r["numbers"]} for r in rules16])
+        sel = st.dataframe(rt, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+                           key="rules_sel")
+        rows = sel.selection.rows
+        if rows:
+            r = rules16[rows[0]]
+            st.markdown(f'<div class="card" style="border-color:{CARDINAL}"><b>{html.escape(r["statement"])}</b>'
+                        f'<br><small>{r["type"]} · {r["strength"]} · checked by {r["checker"]}</small>'
+                        + (f'<br><small>numbers: {html.escape(r["numbers"])}</small>' if r["numbers"] else "")
+                        + f'<br><small>label §{r["chunk"]}, exact quote:</small><br><i>“{html.escape(r["quote"])}”</i>'
+                        '</div>', unsafe_allow_html=True)
+
+    elif step == STEPS[3]:
+        st.markdown(f"#### ④ {len(res['timeline'])} visit notes → a timeline")
+        st.markdown("An LLM reads each note and pulls out dose, weight and vitals. **Click a visit** to see the "
+                    "note it came from.")
+        cols = {"note_date": "date", "age_at_visit": "age", "target_drug_daily_dose_mg": "dose (mg/day)",
+                "dose_action": "action", "weight_kg": "weight (kg)", "sbp": "SBP", "dbp": "DBP", "hr": "HR"}
+        tl = pd.DataFrame(res["timeline"])
+        c1, c2 = st.columns([3, 2])
+        with c1:
+            sel = st.dataframe(tl[[c for c in cols if c in tl.columns]].rename(columns=cols), hide_index=True,
+                               width="stretch", on_select="rerun", selection_mode="single-row", key="tl_sel")
+            if "target_drug_daily_dose_mg" in tl:
+                st.altair_chart(alt.Chart(tl).mark_line(point=alt.OverlayMarkDef(size=80), color=CARDINAL,
+                                                        strokeWidth=2)
+                                .encode(x=alt.X("note_date:T", title=None),
+                                        y=alt.Y("target_drug_daily_dose_mg:Q", title="dose (mg/day)"),
+                                        tooltip=["note_date", "target_drug_daily_dose_mg", "dose_action"])
+                                .properties(height=180), use_container_width=True)
+        with c2:
+            rows = sel.selection.rows
+            if rows:
+                row = res["timeline"][rows[0]]
+                text = notes.get(int(row.get("note_id", 0)))
+                st.markdown(f"**Note from {row['note_date']}** (highlight = what the LLM used)")
+                if text:
+                    st.markdown(mark_quotes(text, [row.get("evidence", "")]), unsafe_allow_html=True)
+                else:
+                    st.caption(f"Evidence: {row.get('evidence', '')}")
+            else:
+                st.info("← Click a visit to open its note.")
+
     else:
-        res = json.loads(res_path.read_text())
-        s = res["summary"]
-        st.caption(f"Index medication: {res['index_medication']['concept_name']} · "
-                   f"{s['n_solver']} rules checked by Z3, {s['n_llm']} by the LLM")
+        st.markdown("#### ⑤ Rules × timeline → verdicts")
+        st.markdown(f"**Z3** checks the {n_z3} rules with numbers; an LLM judges the other {len(verdicts) - n_z3}. "
+                    "**Click a verdict** to see why.")
         k = st.columns(len(VERDICT_LABELS))
         for col, (key, label) in zip(k, VERDICT_LABELS):
-            col.metric(label, s[key])
-
-        st.markdown("**Rule verdicts**")
+            col.metric(label, counts[key])
         rank = {key: i for i, (key, _) in enumerate(VERDICT_LABELS)}
-        vt = pd.DataFrame(res["verdicts"])
-        vt["checked by"] = vt["source"].map({"solver": "Z3", "llm": "LLM"}).fillna(vt["source"])
-        vt["facts"] = vt["decisive_facts"].apply(lambda f: "; ".join(f) if isinstance(f, list) else "")
-        vt = vt.assign(_r=vt["verdict"].map(rank)).sort_values(["_r", "section"])
         show_na = st.toggle("Show rules that don't apply to this patient", value=False)
-        if not show_na:
-            vt = vt[vt["verdict"] != "not_applicable"]
-        st.dataframe(vt[["verdict", "checked by", "section", "rule", "reason", "facts"]], hide_index=True,
-                     width="stretch", height=420)
+        shown = sorted((v for v in verdicts if show_na or v["verdict"] != "not_applicable"),
+                       key=lambda v: (rank[v["verdict"]], v["section"]))
+        vt = pd.DataFrame([{"verdict": v["verdict"].replace("_", " "),
+                            "checked by": {"solver": "Z3", "llm": "LLM"}.get(v["source"], v["source"]),
+                            "section": v["section"], "rule": v["rule"]} for v in shown])
+        c1, c2 = st.columns([3, 2])
+        with c1:
+            sel = st.dataframe(vt, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+                               key=f"v_sel_{show_na}")
+        with c2:
+            rows = sel.selection.rows
+            if rows:
+                v = shown[rows[0]]
+                color = VERDICT_COLORS[v["verdict"]]
+                facts = v.get("decisive_facts") or []
+                ev = v.get("evidence_quotes") or []
+                st.markdown(f'<div class="card" style="border-color:{color}">'
+                            f'<b style="color:{color}">{v["verdict"].replace("_", " ").upper()}</b>'
+                            f' <small>· checked by {"Z3" if v["source"] == "solver" else "LLM"}</small>'
+                            f'<br><b>{html.escape(v["rule"])}</b>'
+                            f'<br><small>label §{v["section"]}: “{html.escape(v.get("label_quote", ""))}”</small>'
+                            f'<br><br><b>Why:</b> {html.escape(v.get("reason", ""))}'
+                            + ("<br><b>Facts:</b> " + html.escape("; ".join(facts)) if facts else "")
+                            + ("<br><b>From the notes:</b> " + html.escape(" … ".join(f"“{q}”" for q in ev))
+                               if ev else "") + "</div>", unsafe_allow_html=True)
+            else:
+                st.info("← Click a verdict to see the reason and evidence.")
 
-        with st.expander("Timeline read from the notes"):
-            cols = ["note_date", "age_at_visit", "visit_type", "target_drug_daily_dose_mg", "dose_action", "weight_kg",
-                    "sbp", "dbp", "hr"]
-            tl = pd.DataFrame(res["timeline"])
-            st.dataframe(tl[[c for c in cols if c in tl.columns]], hide_index=True, width="stretch")
+    st.divider()
+    b1, _, b2 = st.columns([1, 4, 1])
+    i = STEPS.index(step)
+    b1.button("← Back", on_click=_go, args=(-1,), disabled=i == 0, use_container_width=True)
+    b2.button("Next →", on_click=_go, args=(1,), disabled=i == len(STEPS) - 1, type="primary",
+              use_container_width=True)
+
+    with st.expander("Re-run this patient live (Gemini via Hopscotch, synthetic data only)"):
+        if st.button("Run"):
+            with st.spinner("Reading notes, building timeline, checking rules…"):
+                import concordance_pipeline as cp
+                from demo_clients import HopscotchNotesClient, SYNTHETIC_PATH
+                cp.SecureGPT = HopscotchNotesClient          # synthetic data only; real notes must use SecureGPT
+                cp.CACHE_DIR = CACHE
+                adapted = CACHE / "v2_rules_adapted.json"
+                v2 = json.loads((ROOT / "runs/v2_persec.json").read_text())
+                adapted.write_text(json.dumps({"rules": [cp.adapt_rule(r) for r in v2["rules"]],
+                                               "label": v2.get("label", {})}))
+                res = cp.run_patient(cp.load_notes(ROOT / SYNTHETIC_PATH), pid, use_cache=False,
+                                     rules_override=str(adapted))
+                res_path.write_text(json.dumps(res))
+            st.rerun()
